@@ -14,3 +14,6 @@ Thumbs.db
 # image pipeline scratch output (image-variants.ts is the committed source of truth)
 scripts/image-mapping.json
 materials.json
+
+# 本地生成的清单导出件（npm run materials）
+待补充素材清单.xlsx
