@@ -4,6 +4,7 @@ import GlobalFooter from '@/components/site/GlobalFooter.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { contentStore } from '@/lib/content';
 import { getInsightsContent, getAllInsightsSlugs } from '@/content/insights-articles';
+import { withBase } from '@/lib/url';
 
 export const getStaticPaths = () =>
   getAllInsightsSlugs().map((slug) => ({ params: { slug } }));
@@ -31,9 +32,9 @@ const pageTitle = `${article.title} — 声玑科技`;
     <header class="insight-detail__header">
       <div class="insight-detail__container">
         <nav class="insight-detail__breadcrumb" aria-label="面包屑">
-          <a href="/">首页</a>
+          <a href={withBase('/')}>首页</a>
           <span aria-hidden="true">/</span>
-          <a href={article.index}>新闻与洞察</a>
+          <a href={withBase(article.index)}>新闻与洞察</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{article.title}</span>
         </nav>
@@ -54,7 +55,7 @@ const pageTitle = `${article.title} — 声玑科技`;
           <p class="insight-detail__para">{para}</p>
         ))}
 
-        <a class="insight-detail__back" href={article.index}>
+        <a class="insight-detail__back" href={withBase(article.index)}>
           ← 返回新闻与洞察
         </a>
       </div>

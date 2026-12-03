@@ -1,5 +1,6 @@
 ---
 import { imageVariants } from '@/lib/image-variants';
+import { withBase } from '@/lib/url';
 
 interface Props {
   src: string;
@@ -26,11 +27,13 @@ const {
 } = Astro.props;
 
 const variants = imageVariants[src] ?? [];
-const srcset = variants.map((variant) => `${variant.src} ${variant.w}w`).join(', ');
+const srcset = variants
+  .map((variant) => `${withBase(variant.src)} ${variant.w}w`)
+  .join(', ');
 ---
 
 <img
-  src={src}
+  src={withBase(src)}
   srcset={srcset || undefined}
   alt={alt}
   width={width}

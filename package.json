@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/check-links.mjs",
+    "build:pages": "astro build && node scripts/check-links.mjs && node scripts/verify-base-prefix.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "pending": "tsx scripts/pending-report.ts",

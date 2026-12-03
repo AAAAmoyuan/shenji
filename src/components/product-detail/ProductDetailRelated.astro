@@ -4,6 +4,7 @@ import ConfigImage from '@/components/config/ConfigImage.astro';
 import PendingTag from '@/components/config/PendingTag.astro';
 import { text } from '@/components/config/helpers';
 import type { ProductDetailRelatedConfig } from '@/lib/content';
+import { withBase } from '@/lib/url';
 
 interface Props {
   related: ProductDetailRelatedConfig;
@@ -48,7 +49,7 @@ const { related } = Astro.props;
           return (
             <li>
               {item.url.href ? (
-                <a class="pd-related__card" href={item.url.href}>{inner}</a>
+                <a class="pd-related__card" href={withBase(item.url.href)}>{inner}</a>
               ) : (
                 <div class="pd-related__card">{inner}</div>
               )}

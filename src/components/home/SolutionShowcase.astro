@@ -5,6 +5,7 @@ import Value from '@/components/Value.astro';
 import type { PageContent } from '@/lib/content';
 import { entryOf, textOf } from './entries';
 import SectionIntro from './SectionIntro.astro';
+import { withBase } from '@/lib/url';
 
 interface Props {
   page: PageContent;
@@ -49,7 +50,7 @@ const cards = Array.from({ length: 3 }, (_, index) => {
       <div class="solution-cards">
         {
           cards.map((card) => (
-            <a class="solution-card" href={card.href}>
+            <a class="solution-card" href={withBase(card.href)}>
               <div class="solution-card__media">
                 <AssetImage
                   assetKey={card.assetKey}

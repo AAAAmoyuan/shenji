@@ -5,6 +5,7 @@ import PendingTag from '@/components/config/PendingTag.astro';
 import Container from '@/components/Container.astro';
 import type { SolutionsEngineeringConfig } from '@/lib/content';
 import IconSlot from './IconSlot.astro';
+import { withBase } from '@/lib/url';
 
 interface Props {
   engineering: SolutionsEngineeringConfig;
@@ -52,7 +53,7 @@ const contactLabel = engineering.contactLink.label
           engineering.contactLink.behavior === 'link' && engineering.contactLink.href ? (
             <a
               class="support-button"
-              href={engineering.contactLink.href}
+              href={withBase(engineering.contactLink.href)}
             >
               <span>{contactLabel}</span>
               <span aria-hidden="true">→</span>

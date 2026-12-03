@@ -1,5 +1,6 @@
 ---
 import Button from '@/components/Button.astro';
+import { withBase } from '@/lib/url';
 import { getPrimaryNavRoutes, isRouteActive } from '@/lib/routes';
 
 const routes = getPrimaryNavRoutes();
@@ -25,7 +26,7 @@ const lastIndex = routes.length - 1;
             data-nav-item
           >
             <a
-              href={route.path}
+              href={withBase(route.path)}
               class:list={['nav-link', { 'nav-link--active': active }]}
               aria-current={active ? 'page' : undefined}
               data-nav-link
@@ -39,7 +40,7 @@ const lastIndex = routes.length - 1;
                 <ul class="nav-panel__list">
                   {children.map((child) => (
                     <li>
-                      <a class="nav-panel__link" href={child.href} data-nav-child>
+                      <a class="nav-panel__link" href={withBase(child.href)} data-nav-child>
                         <span class="nav-panel__label">{child.label}</span>
                         {child.pending && <span class="nav-panel__pending">待确认</span>}
                       </a>
@@ -71,7 +72,7 @@ const lastIndex = routes.length - 1;
               <li class="site-nav__mobile-item" data-mobile-item>
                 <div class="site-nav__mobile-row">
                   <a
-                    href={route.path}
+                    href={withBase(route.path)}
                     class:list={['nav-link', { 'nav-link--active': active }]}
                     aria-current={active ? 'page' : undefined}
                     data-nav-link
@@ -100,7 +101,7 @@ const lastIndex = routes.length - 1;
                   >
                     {children.map((child) => (
                       <li>
-                        <a class="nav-sublink" href={child.href}>
+                        <a class="nav-sublink" href={withBase(child.href)}>
                           {child.label}
                         </a>
                       </li>

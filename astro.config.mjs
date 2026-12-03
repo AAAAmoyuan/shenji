@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 const site = process.env.SITE_URL;
+const base = process.env.BASE_PATH || '/';
 const isBuild =
   process.env.npm_lifecycle_event === 'build' || process.argv.includes('build');
 
@@ -13,6 +14,7 @@ if (isBuild && !site) {
 
 export default defineConfig({
   site: site ?? 'http://localhost:4321',
+  base,
   output: 'static',
   build: {
     format: 'directory',

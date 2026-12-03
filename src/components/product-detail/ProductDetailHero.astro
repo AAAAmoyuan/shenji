@@ -4,6 +4,7 @@ import ConfigImage from '@/components/config/ConfigImage.astro';
 import PendingTag from '@/components/config/PendingTag.astro';
 import { text } from '@/components/config/helpers';
 import type { ProductDetailHeroConfig } from '@/lib/content';
+import { withBase } from '@/lib/url';
 
 interface Props {
   hero: ProductDetailHeroConfig;
@@ -16,7 +17,7 @@ const { hero } = Astro.props;
   <div class="pd-hero__glow" aria-hidden="true"></div>
   <Container>
     <nav class="pd-hero__crumb" aria-label="面包屑">
-      <a href={hero.breadcrumbParentHref}>{text(hero.breadcrumbParent)}</a>
+      <a href={withBase(hero.breadcrumbParentHref)}>{text(hero.breadcrumbParent)}</a>
       <span class="pd-hero__crumb-sep" aria-hidden="true">/</span>
       <span aria-current="page">{text(hero.breadcrumbCurrent)}</span>
     </nav>
@@ -40,7 +41,7 @@ const { hero } = Astro.props;
         </div>
         <div class="pd-hero__actions">
           <a class="pd-button pd-button--solid" href="#specs">{text(hero.primaryButton)}</a>
-          <a class="pd-button pd-button--ghost" href="/contact/">{text(hero.secondaryButton)}</a>
+          <a class="pd-button pd-button--ghost" href={withBase('/contact/')}>{text(hero.secondaryButton)}</a>
         </div>
       </div>
       <div class="pd-hero__media">

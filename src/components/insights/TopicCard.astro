@@ -3,6 +3,7 @@ import ConfigImage from '@/components/config/ConfigImage.astro';
 import { text } from '@/components/config/helpers';
 import PendingTag from '@/components/config/PendingTag.astro';
 import type { InsightsTopic } from '@/lib/content';
+import { withBase } from '@/lib/url';
 
 interface Props {
   topic: InsightsTopic;
@@ -17,7 +18,7 @@ const Tag = isLink ? 'a' : 'article';
 
 <Tag
   class:list={['topic-card', { 'topic-card--pending': !isLink }]}
-  href={isLink ? topic.link.href : undefined}
+  href={isLink ? withBase(topic.link.href) : undefined}
   title={topic.link.note}
 >
   <div class="topic-card__media" aria-hidden="true">

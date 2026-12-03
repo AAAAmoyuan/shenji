@@ -1,4 +1,6 @@
 ---
+import { withBase } from '@/lib/url';
+
 interface Props {
   href: string;
   external?: boolean;
@@ -21,7 +23,7 @@ const {
     </span>
   ) : (
     <a
-      href={href}
+      href={withBase(href)}
       class:list={['text-link', className]}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}

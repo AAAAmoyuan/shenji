@@ -1,4 +1,6 @@
 ---
+import { withBase } from '@/lib/url';
+
 interface Props {
   href?: string;
   variant?: 'primary' | 'secondary' | 'ghost';
@@ -27,7 +29,7 @@ const classes = ['btn', `btn--${variant}`, `btn--tone-${tone}`, className];
         <slot />
       </span>
     ) : (
-      <a href={href} class:list={classes}>
+      <a href={withBase(href)} class:list={classes}>
         <slot />
       </a>
     )

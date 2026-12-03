@@ -6,6 +6,7 @@ import Placeholder from '@/components/Placeholder.astro';
 import type { ContactInfoConfig } from '@/lib/content';
 import ContactHeading from './ContactHeading.astro';
 import ContactIcon from './ContactIcon.astro';
+import { withBase } from '@/lib/url';
 
 interface Props {
   info: ContactInfoConfig;
@@ -37,7 +38,7 @@ const { info } = Astro.props;
                   <div class="contact-info__value">
                     {
                       item.link.behavior === 'link' && item.link.href ? (
-                        <a href={item.link.href}>
+                        <a href={withBase(item.link.href)}>
                           {item.value.status === 'ready' ? (
                             text(item.value)
                           ) : (

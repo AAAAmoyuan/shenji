@@ -4,6 +4,7 @@ import { text } from '@/components/config/helpers';
 import Container from '@/components/Container.astro';
 import type { SolutionsProductSeriesConfig } from '@/lib/content';
 import SolutionsIntro from './SolutionsIntro.astro';
+import { withBase } from '@/lib/url';
 
 interface Props {
   productSeries: SolutionsProductSeriesConfig;
@@ -35,7 +36,7 @@ const { productSeries } = Astro.props;
               {
                 item.link.behavior === 'link' && item.link.href ? (
                   <a
-                    href={item.link.href}
+                    href={withBase(item.link.href)}
                     class="product-series-card__media"
                     title={item.link.label ? text(item.link.label) : undefined}
                   >

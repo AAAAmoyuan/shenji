@@ -3,6 +3,7 @@ import ConfigImage from '@/components/config/ConfigImage.astro';
 import { text } from '@/components/config/helpers';
 import Container from '@/components/Container.astro';
 import type { InsightsCtaConfig } from '@/lib/content';
+import { withBase } from '@/lib/url';
 
 interface Props {
   cta: InsightsCtaConfig;
@@ -26,7 +27,7 @@ const { cta } = Astro.props;
     <div class="insights-cta__content">
       <h2 class="insights-cta__title" id="insights-cta-title">{text(cta.title)}</h2>
       <p class="insights-cta__description">{text(cta.description)}</p>
-      <a class="insights-cta__button" href={cta.href}>
+      <a class="insights-cta__button" href={withBase(cta.href)}>
         <span>{text(cta.buttonLabel)}</span>
         <span aria-hidden="true">→</span>
       </a>

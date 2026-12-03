@@ -1,5 +1,6 @@
 import type { PageContent } from '@/lib/content';
 import { getRoute } from '@/lib/routes';
+import { withBase } from '@/lib/url';
 
 export interface AlternateLink {
   hreflang: string;
@@ -21,15 +22,15 @@ export function getAlternates(
   return [
     {
       hreflang: 'zh-CN',
-      href: new URL(getRoute(page.id).path, site).toString(),
+      href: new URL(withBase(getRoute(page.id).path), site).toString(),
     },
     {
       hreflang: 'en',
-      href: new URL(page.en.path, site).toString(),
+      href: new URL(withBase(page.en.path), site).toString(),
     },
     {
       hreflang: 'x-default',
-      href: new URL(getRoute(page.id).path, site).toString(),
+      href: new URL(withBase(getRoute(page.id).path), site).toString(),
     },
   ];
 }

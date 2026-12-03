@@ -22,6 +22,7 @@ npm install          # 安装依赖
 npm run dev          # 本地开发，默认 http://localhost:4321
 npm run check        # Astro + TypeScript 检查
 npm run build        # 生产构建 + 内部链接校验，必须提供 SITE_URL
+npm run build:pages  # 子路径部署构建（附 base 前缀校验），配合 SITE_URL + BASE_PATH
 npm run preview      # Astro 预览 dist/
 npm run pending      # 导出所有 status: pending 的内容与资源
 npm run images       # 重新生成 WebP 多档尺寸与 src/lib/image-variants.ts（需 Python + Pillow）
@@ -45,6 +46,27 @@ SITE_URL="https://your-domain.example" npm run build
 ```
 
 构建流程：`astro build` → `scripts/check-links.mjs` 扫描 `dist/**/*.html` 的站内链接；任何无效内部链接都会让构建以非 0 退出。
+
+### 部署到 GitHub Pages
+
+线上地址：**https://aaaamoyuan.github.io/shenji/**（仓库 `AAAamoyuan/shenji`，项目子路径部署，base = `/shenji/`）。
+
+- 构建参数：`SITE_URL=https://aaaamoyuan.github.io`、`BASE_PATH=/shenji/`。
+- `BASE_PATH` 决定 `astro.config.mjs` 的 `base`，站内链接与静态资源由 `src/lib/url.ts` 的 `withBase()` 统一加前缀；本地开发与根路径部署时默认 `/`，行为不变。
+- 推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建并发布：解析 owner/repo 推导 `SITE_URL` 与 `BASE_PATH`（仓库名为 `<owner>.github.io` 时自动用根路径），构建后跑 `scripts/verify-base-prefix.mjs` 校验每个站内路径都带前缀，再上传 `dist/`。
+- 首次启用：仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+
+本地复现 Pages 构建：
+
+```bash
+SITE_URL="https://aaaamoyuan.github.io" BASE_PATH="/shenji/" npm run build:pages
+BASE_PATH="/shenji/" npx astro preview --port 4330   # 访问 http://127.0.0.1:4330/shenji/
+```
+
+> Windows Git Bash 下 `/shenji/` 会被 MSYS 当成路径转换，需要加 `MSYS_NO_PATHCONV=1`（CI 的 Linux 环境无此问题）。
+
+若之后换成自定义域名：`SITE_URL` 改为域名、`BASE_PATH` 留空（即 `/`），并在 `public/` 放 `CNAME`。
+
 
 ### 浏览器验收
 
@@ -371,6 +393,7 @@ src/
     routes.ts        路由注册表、详情白名单、导航辅助
     assets.ts        语义资源注册表（src 指向最大档 WebP）
     image-variants.ts 由 npm run images 生成的响应式尺寸表
+    url.ts           withBase / stripBase：站点 base 前缀
     i18n.ts          hreflang / alternates 策略
   pages/             8 条一级路由、详情页、法律页、/en/、404、sitemap.xml
   styles/
@@ -380,7 +403,8 @@ src/
 public/
   assets/              仅部署优化后的 WebP（原图在 图片素材/_原图/）
 scripts/
-  check-links.mjs       构建后内部链接校验
+  check-links.mjs       构建后内部链接校验（识别 BASE_PATH）
+  verify-base-prefix.mjs 子路径构建后校验所有站内路径都带 base 前缀
   pending-report.ts     欠账清单
   optimize-images.py    生成 WebP 多档尺寸 + src/lib/image-variants.ts（npm run images）
   verify-navigation.mjs 导航与交互验收

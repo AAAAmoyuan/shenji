@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
 import Placeholder from '@/components/Placeholder.astro';
+import { withBase } from '@/lib/url';
 
 interface Props {
   title: string;
@@ -45,7 +46,7 @@ const fullTitle = `${title} | shengji`;
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="shengji" />
@@ -64,7 +65,7 @@ const fullTitle = `${title} | shengji`;
 
     <header class="site-header" transition:persist>
       <div class="site-header__inner">
-        <a class="site-header__logo" href="/" aria-label="返回首页">
+        <a class="site-header__logo" href={withBase('/')} aria-label="返回首页">
           <Placeholder kind="logo" keyName="brand.logo" width={96} height={32} />
         </a>
         <slot name="header" />

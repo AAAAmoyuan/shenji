@@ -4,6 +4,7 @@ import Placeholder from '@/components/Placeholder.astro';
 import type { GlobalFooterConfig } from '@/lib/content';
 import PendingTag from '../config/PendingTag.astro';
 import { text } from '../config/helpers';
+import { withBase } from '@/lib/url';
 
 interface Props {
   footer: GlobalFooterConfig;
@@ -38,7 +39,7 @@ const isActive = (href: string) => {
         <div class="series-footer__brand">
           <a
             class="series-footer__brand-link"
-            href="/"
+            href={withBase('/')}
             aria-label="返回首页"
           >
             <span class="series-footer__logo">
@@ -61,7 +62,7 @@ const isActive = (href: string) => {
               footer.nav.map((item) => (
                 <li>
                   <a
-                    href={item.href}
+                    href={withBase(item.href)}
                     class:list={{ 'is-active': isActive(item.href) }}
                     aria-current={isActive(item.href) ? 'page' : undefined}
                   >
@@ -115,7 +116,7 @@ const isActive = (href: string) => {
                 <ul>
                   {footer.policyLinks.map((item) => (
                     <li>
-                      <a href={item.href}>{text(item.label)}</a>
+                      <a href={withBase(item.href)}>{text(item.label)}</a>
                     </li>
                   ))}
                 </ul>

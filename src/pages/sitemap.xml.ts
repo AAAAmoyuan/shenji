@@ -1,10 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getSitemapPaths } from '@/lib/routes';
+import { withBase } from '@/lib/url';
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('http://localhost:4321');
   const urls = getSitemapPaths()
-    .map((path) => `  <url><loc>${new URL(path, base).toString()}</loc></url>`)
+    .map((path) => `  <url><loc>${new URL(withBase(path), base).toString()}</loc></url>`)
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

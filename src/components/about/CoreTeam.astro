@@ -5,6 +5,7 @@ import PendingTag from '@/components/config/PendingTag.astro';
 import Container from '@/components/Container.astro';
 import type { AboutTeamConfig } from '@/lib/content';
 import SectionHeading from './SectionHeading.astro';
+import { withBase } from '@/lib/url';
 
 interface Props {
   team: AboutTeamConfig;
@@ -61,7 +62,7 @@ const { team } = Astro.props;
             {member.link.behavior === 'link' && member.link.href && (
               <a
                 class="about-team__link"
-                href={member.link.href}
+                href={withBase(member.link.href)}
                 aria-label={`查看团队成员 ${index + 1} 详情`}
               >
                 <span />
