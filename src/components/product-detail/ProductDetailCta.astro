@@ -1,0 +1,122 @@
+---
+import Container from '@/components/Container.astro';
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import PendingTag from '@/components/config/PendingTag.astro';
+import { text } from '@/components/config/helpers';
+import type { ProductDetailCtaConfig } from '@/lib/content';
+
+interface Props {
+  cta: ProductDetailCtaConfig;
+}
+
+const { cta } = Astro.props;
+---
+
+<section class="pd-cta" aria-labelledby="pd-cta-title">
+  <div class="pd-cta__background" aria-hidden="true">
+    <ConfigImage asset={cta.backgroundImage} loading="lazy" tone="dark" placeholderLabel="CTA 背景纹理待确认" />
+  </div>
+  <Container>
+    <div class="pd-cta__inner">
+      <div class="pd-cta__copy">
+        <h2 id="pd-cta-title">
+          {text(cta.title)}
+        </h2>
+        {cta.description.status === 'ready' ? (
+          <p>{text(cta.description)}</p>
+        ) : (
+          <p>
+            <PendingTag note={cta.description.note} tone="dark" label="文案待确认" />
+          </p>
+        )}
+      </div>
+      <a class="pd-cta__button" href={cta.buttonHref}>{text(cta.buttonLabel)}</a>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .pd-cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--space-12);
+    background: #0a2638;
+    color: #fff;
+  }
+
+  .pd-cta__background {
+    position: absolute;
+    inset: 0 0 0 30%;
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  }
+
+  .pd-cta__background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(10 38 56 / 92%) 0%, rgb(10 38 56 / 45%) 55%, rgb(10 38 56 / 70%) 100%);
+  }
+
+  .pd-cta__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .pd-cta__copy h2 {
+    max-width: 30rem;
+    margin: 0 0 var(--space-3);
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+  }
+
+  .pd-cta__copy p {
+    margin: 0;
+    color: #8da9b8;
+    line-height: 1.75;
+  }
+
+  .pd-cta__button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-6);
+    border: 1px solid rgb(255 255 255 / 55%);
+    color: #fff;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pd-cta__button:hover {
+    border-color: #76b9e2;
+    background: rgb(47 148 206 / 30%);
+  }
+
+  @media (max-width: 767px) {
+    .pd-cta__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pd-cta__background {
+      inset: 0;
+      -webkit-mask-image: none;
+      mask-image: none;
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pd-cta__button {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import Container from '@/components/Container.astro';
+import type { InsightsFeaturedConfig } from '@/lib/content';
+import FeaturedArticleCard from './FeaturedArticleCard.astro';
+
+interface Props {
+  featured: InsightsFeaturedConfig;
+}
+
+const { featured } = Astro.props;
+---
+
+<section id="insights-discover" class="insights-discover">
+  <Container>
+    <FeaturedArticleCard article={featured.article} />
+  </Container>
+</section>
+
+<style>
+  .insights-discover {
+    padding-block: var(--space-6) var(--space-10);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+  }
+</style>

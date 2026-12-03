@@ -1,0 +1,461 @@
+---
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import ContactHeading from './ContactHeading.astro';
+import ContactIcon from './ContactIcon.astro';
+import { buildAmapMarkerUrl, resolveStaticMapUrl } from '@/lib/content';
+import type { ContactMessageConfig } from '@/lib/content';
+
+interface Props {
+  message: ContactMessageConfig;
+}
+
+const { message } = Astro.props;
+const map = message.map;
+const mapButtonLabel = map.button.label ? text(map.button.label) : '查看地图';
+const hasCoords = map.lat?.status === 'ready' && map.lng?.status === 'ready';
+const staticImgUrl = hasCoords
+  ? resolveStaticMapUrl(
+      map.lat!.value,
+      map.lng!.value,
+      map.apiKey?.status === 'ready' ? map.apiKey.value : undefined,
+      Number(map.zoom?.value) || 15,
+    )
+  : null;
+const navUrl =
+  hasCoords
+    ? buildAmapMarkerUrl(
+        map.lat!.value,
+        map.lng!.value,
+        (map.name?.status === 'ready' ? map.name.value : '') || '深圳声玑科技有限公司',
+      )
+    : null;
+const hasAddress = map.address.status === 'ready';
+const address = hasAddress ? text(map.address) : null;
+---
+
+<section
+  id="contact-message"
+  class="contact-message"
+  aria-labelledby="contact-message-title"
+>
+  <Container>
+    <div class="contact-message__layout">
+      <!-- 左侧：联系跳转区 -->
+      <div class="contact-message__body">
+        <ContactHeading
+          number={message.number}
+          title={message.title}
+          english={message.english}
+          headingId="contact-message-title"
+        />
+        <p class="contact-message__intro">{text(message.intro)}</p>
+
+        <!-- 跳转卡组 — 桌面隐藏 tel，手机突出 tel -->
+        <div class="contact-actions" data-contact-actions>
+          <!-- 📱 手机主操作：tel 拨号 -->
+          <a
+            class="contact-action contact-action--tel"
+            href="tel:13675604767"
+            data-contact-action="tel"
+          >
+            <span class="contact-action__icon"><ContactIcon name="phone" size={22} /></span>
+            <div class="contact-action__content">
+              <span class="contact-action__label">拨打电话</span>
+              <span class="contact-action__value">136 7560 4767</span>
+              <span class="contact-action__sub">工作日 9:00 – 18:00</span>
+            </div>
+            <span class="contact-action__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- 🖥️ 桌面主操作：mailto 发邮件（所有端显示） -->
+          <a
+            class="contact-action contact-action--mail"
+            href="mailto:info@shengji.tech?subject=产品咨询"
+            data-contact-action="mail"
+          >
+            <span class="contact-action__icon"><ContactIcon name="mail" size={22} /></span>
+            <div class="contact-action__content">
+              <span class="contact-action__label">发送邮件</span>
+              <span class="contact-action__value">info@shengji.tech</span>
+              <span class="contact-action__sub">24 小时内回复</span>
+            </div>
+            <span class="contact-action__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- 辅助信息：地址 + 工作时间 -->
+        <div class="contact-extras">
+          <div class="contact-extras__item">
+            <span class="contact-extras__icon"><ContactIcon name="pin" size={16} /></span>
+            <div>
+              <span class="contact-extras__label">办公地址</span>
+              <span class="contact-extras__value">{address ?? '地址待确认'}</span>
+            </div>
+          </div>
+          <div class="contact-extras__item">
+            <span class="contact-extras__icon"><ContactIcon name="clock" size={16} /></span>
+            <div>
+              <span class="contact-extras__label">工作时间</span>
+              <span class="contact-extras__value">周一至周五 9:00 – 18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：地图 — 缩小到合理尺寸 -->
+      <aside class="contact-map" aria-label="办公地点">
+        <div class="contact-map__visual" data-map-schematic>
+          {staticImgUrl ? (
+            <img
+              src={staticImgUrl}
+              alt={`${map.name?.status === 'ready' ? map.name.value : '公司'}位置地图`}
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+            />
+          ) : (
+            <div class="contact-map__roads" aria-hidden="true"></div>
+          )}
+          <span class="contact-map__pin" aria-hidden="true">
+            <ContactIcon name="pin" size={26} />
+          </span>
+          <span class="contact-map__schematic">{text(map.schematicLabel)}</span>
+        </div>
+        <div class="contact-map__info">
+          {address && <div class="contact-map__address">{address}</div>}
+          {navUrl ? (
+            <a class="contact-map__button" href={navUrl} target="_blank" rel="noopener noreferrer" title="手机端自动唤起高德地图 App，电脑端打开高德网页地图">
+              <span>{mapButtonLabel}</span><span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <span class="contact-map__button" aria-disabled="true" title={map.button.note}>
+              <span>{mapButtonLabel}</span><span aria-hidden="true">→</span>
+            </span>
+          )}
+        </div>
+      </aside>
+    </div>
+  </Container>
+</section>
+
+<script>
+  // 功能自适应：桌面隐藏 tel 卡片（tel: 桌面弹 Skype 无意义）
+  // 手机突出 tel，桌面突出 mailto
+  function initContactActions() {
+    const isDesktop = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const tel = document.querySelector<HTMLElement>('[data-contact-action="tel"]');
+    const mail = document.querySelector<HTMLElement>('[data-contact-action="mail"]');
+    if (isDesktop) {
+      // 🖥️ 桌面：隐藏 tel，mailto 是主操作
+      tel?.style.setProperty('display', 'none', 'important');
+      mail?.classList.add('contact-action--primary');
+    } else {
+      // 📱 手机/平板：tel 是主操作
+      tel?.classList.add('contact-action--primary');
+      mail?.classList.add('contact-action--secondary');
+    }
+  }
+  document.addEventListener('astro:page-load', initContactActions);
+  initContactActions();
+</script>
+
+<style>
+  .contact-message {
+    padding-block: var(--section-space);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-text);
+    border-top: 1px solid var(--color-series-cool-border);
+    border-bottom: 1px solid var(--color-series-cool-border);
+  }
+
+  /* === 布局 === */
+  .contact-message__layout {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact-message__body {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  /* === 标题区 === */
+  .contact-message__intro {
+    max-width: 40rem;
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  /* === 跳转卡 === */
+  .contact-actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .contact-action {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 4.5rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-md);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .contact-action:hover {
+    transform: translateY(-0.25rem);
+    border-color: var(--color-light-accent);
+    box-shadow: var(--shadow-light-card);
+  }
+
+  .contact-action--primary {
+    border-color: var(--color-light-accent);
+    background: linear-gradient(135deg, var(--color-light-accent-soft) 0%, var(--color-light-surface) 100%);
+  }
+
+  .contact-action--secondary {
+    opacity: 0.65;
+  }
+
+  .contact-action__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-light-bg);
+    color: var(--color-light-accent);
+    border: 1px solid var(--color-light-border);
+    flex-shrink: 0;
+  }
+
+  .contact-action--primary .contact-action__icon {
+    background: var(--color-light-accent);
+    color: var(--color-light-on-accent);
+    border-color: transparent;
+  }
+
+  .contact-action__content {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .contact-action__label {
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    line-height: 1;
+  }
+
+  .contact-action__value {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    letter-spacing: 0.02em;
+  }
+
+  .contact-action__sub {
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    line-height: 1.3;
+  }
+
+  .contact-action__arrow {
+    font-size: var(--text-lg);
+    line-height: 1;
+    color: var(--color-light-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .contact-action:hover .contact-action__arrow {
+    transform: translateX(0.25rem);
+    color: var(--color-light-accent);
+  }
+
+  /* === 辅助信息 === */
+  .contact-extras {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--color-light-border);
+  }
+
+  .contact-extras__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .contact-extras__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-light-bg);
+    color: var(--color-light-accent);
+    border: 1px solid var(--color-light-border);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .contact-extras__label {
+    display: block;
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-extras__value {
+    display: block;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-light-text);
+  }
+
+  /* === 地图 — 合理尺寸 === */
+  .contact-map {
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-light-surface);
+    box-shadow: var(--shadow-light-card);
+    align-self: start;
+  }
+
+  .contact-map__visual {
+    position: relative;
+    min-height: 12rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-map-bg);
+  }
+
+  .contact-map__roads {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(118deg, transparent 42%, var(--color-map-line) 42%, var(--color-map-line) 44%, transparent 44%),
+      linear-gradient(24deg, transparent 56%, var(--color-map-line) 56%, var(--color-map-line) 58%, transparent 58%),
+      linear-gradient(90deg, transparent 18%, rgb(255 255 255 / 55%) 18%, rgb(255 255 255 / 55%) 28%, transparent 28%),
+      linear-gradient(0deg, transparent 64%, rgb(255 255 255 / 45%) 64%, rgb(255 255 255 / 45%) 72%, transparent 72%);
+  }
+
+  .contact-map__schematic {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 2;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 88%);
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+  }
+
+  .contact-map__pin {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-light-surface);
+    color: var(--color-map-pin);
+    box-shadow: 0 0.5rem 1.5rem rgb(18 58 99 / 22%);
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-map__info {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .contact-map__address {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .contact-map__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-light-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: not-allowed;
+  }
+
+  a.contact-map__button {
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  a.contact-map__button:hover {
+    background: var(--color-light-accent);
+    border-color: var(--color-light-accent);
+    color: var(--color-light-on-accent);
+  }
+
+  /* ============================================================
+     响应式 — 端侧差异化
+     ============================================================ */
+
+  /* 📱 手机端：上下堆叠 */
+  @media (max-width: 63.99em) {
+    .contact-message__layout {
+      grid-template-columns: 1fr;
+    }
+    .contact-message__body { order: 1; }
+    .contact-map { order: 2; }
+  }
+
+  /* 🖥️ 桌面端：左 1.5fr 联系 + 右 0.8fr 地图（地图不再撑太满） */
+  @media (--bp-lg) {
+    .contact-message__layout {
+      grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.7fr);
+      gap: var(--space-10);
+    }
+    /* 地图视觉封顶，不再随列宽无限放大 */
+    .contact-map {
+      max-width: 26rem;
+      justify-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-action,
+    .contact-action__arrow {
+      transition: none;
+    }
+    .contact-action:hover {
+      transform: none;
+    }
+  }
+</style>

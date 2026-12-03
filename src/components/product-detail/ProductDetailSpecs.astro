@@ -1,0 +1,430 @@
+---
+import Container from '@/components/Container.astro';
+import PendingTag from '@/components/config/PendingTag.astro';
+import { text } from '@/components/config/helpers';
+import type {
+  ContentEntry,
+  ProductDetailSpecsConfig,
+  ProductDetailSubConfig,
+} from '@/lib/content';
+import ProductDetailIcon from './ProductDetailIcon.astro';
+
+interface Props {
+  specs: ProductDetailSpecsConfig;
+  products: ProductDetailSubConfig[];
+}
+
+const { specs, products } = Astro.props;
+
+/** 行字段名 → 产品配置上的对应字段 */
+const FIELD_MAP = [
+  'productCharacteristic',
+  'deltaF0',
+  'specificSurfaceArea',
+  'moistureContent',
+  'tapDensity',
+  'siAlRatio',
+  'dimension',
+  'moduleMaterial',
+  'isolationMesh',
+  'application',
+] as const;
+
+type SpecField = typeof FIELD_MAP[number];
+
+function getField(product: ProductDetailSubConfig, field: SpecField): ContentEntry | null {
+  return product[field as keyof ProductDetailSubConfig] as ContentEntry | null;
+}
+---
+
+<section class="pd-specs" id="specs" aria-labelledby="pd-specs-title">
+  <Container>
+    <div class="pd-specs__grid">
+      <div class="pd-specs__intro">
+        <p class="pd-eyebrow">{text(specs.eyebrow)}</p>
+        <h2 id="pd-specs-title">{text(specs.title)}</h2>
+        <div class="pd-specs__intro-body">
+          {
+            specs.intro.map((line) =>
+              line.status === 'ready' ? <p>{text(line)}</p> : <PendingTag note={line.note} />,
+            )
+          }
+        </div>
+        <ul class="pd-specs__summary">
+          {
+            specs.summaryItems.map((item) => (
+              <li class="pd-specs__summary-item">
+                <span class="pd-specs__summary-icon">
+                  <ProductDetailIcon name={item.icon as 'material'} size={22} />
+                </span>
+                <h3>{text(item.title)}</h3>
+                {item.description.status === 'ready' ? (
+                  <p>{text(item.description)}</p>
+                ) : (
+                  <p>
+                    <PendingTag note={item.description.note} label="待确认" />
+                  </p>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="pd-specs__table-area">
+        <div class="pd-specs__table-wrap">
+          <table>
+            <caption class="sr-only">
+              {products.length > 1
+                ? `${products.map((p) => p.model).join(' / ')} 产品规格对比`
+                : `${products[0].model} 产品规格`}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="pd-specs__col-label">参数</th>
+                {products.map((p) => (
+                  <th scope="col">{p.model}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="pd-specs__tbody" id="pd-specs-body" data-specs-body data-expanded="false">
+              {
+                specs.specLabels.map((label, rowIdx) => {
+                  const field = FIELD_MAP[rowIdx];
+                  return (
+                    <tr>
+                      <th scope="row">{label}</th>
+                      {products.map((p) => {
+                        const entry = getField(p, field);
+                        if (entry === null) {
+                          return <td class="pd-specs__dash" aria-label="此项不适用">—</td>;
+                        }
+                        if (entry.status === 'ready') {
+                          return <td>{text(entry)}</td>;
+                        }
+                        return <td><PendingTag note={entry.note} label="待确认" /></td>;
+                      })}
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="pd-specs__more">
+          <button
+            class="pd-specs__toggle"
+            type="button"
+            data-specs-toggle
+            aria-expanded="false"
+            aria-controls="pd-specs-body"
+          >
+            <span data-specs-toggle-label>展开全部参数</span>
+            <svg class="pd-specs__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  if (!(window as any).__specsToggleBound) {
+    (window as any).__specsToggleBound = true;
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-specs-toggle]');
+      if (!btn) return;
+      const area = btn.closest('.pd-specs__table-area');
+      const body = area?.querySelector<HTMLElement>('[data-specs-body]');
+      if (!body) return;
+      const next = body.getAttribute('data-expanded') !== 'true';
+      body.setAttribute('data-expanded', String(next));
+      btn.setAttribute('aria-expanded', String(next));
+      const label = btn.querySelector<HTMLElement>('[data-specs-toggle-label]');
+      if (label) label.textContent = next ? '收起参数' : '展开全部参数';
+    });
+  }
+
+  function hideToggleIfShort() {
+    document.querySelectorAll('[data-specs-body]').forEach((body) => {
+      const totalRows = body.querySelectorAll('tr').length;
+      const area = body.closest('.pd-specs__table-area');
+      const more = area?.querySelector<HTMLElement>('.pd-specs__more');
+      if (more) more.hidden = totalRows <= 5;
+    });
+  }
+
+  document.addEventListener('astro:page-load', hideToggleIfShort);
+  document.addEventListener('astro:after-swap', hideToggleIfShort);
+  hideToggleIfShort();
+</script>
+
+<style>
+  .pd-specs {
+    padding-block: var(--section-space);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .pd-eyebrow {
+    margin: 0 0 var(--space-3);
+    color: #2c83bd;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .pd-specs__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .pd-specs h2 {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+
+  .pd-specs__intro-body p {
+    margin: var(--space-5) 0 var(--space-3);
+    color: var(--color-light-muted);
+    line-height: 1.85;
+  }
+
+  .pd-specs__summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pd-specs__summary-item {
+    padding: 0 var(--space-4);
+    border-left: 1px solid #cfe2ee;
+  }
+
+  .pd-specs__summary-item:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .pd-specs__summary-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    background: #dceaf5;
+    color: #2c83bd;
+  }
+
+  .pd-specs__summary-item h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .pd-specs__summary-item p {
+    margin: 0;
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  .pd-specs__table-area {
+    position: relative;
+    min-width: 0;
+  }
+
+  .pd-specs__table-wrap {
+    position: relative;
+    overflow-x: auto;
+    background: var(--color-light-surface);
+    box-shadow: 0 1rem 2.5rem rgb(28 61 82 / 8%);
+  }
+
+  .pd-specs__tbody tr {
+    transition: opacity 0.2s ease, max-height 0.25s ease;
+    max-height: 6rem;
+    overflow: hidden;
+  }
+
+  /* 折叠仅在 JS 可用时生效：无 JS 时全部行可见、按钮隐藏。 */
+  html[data-js] .pd-specs__tbody[data-expanded='false'] tr:nth-child(n + 6) {
+    display: none;
+  }
+
+  html[data-js] .pd-specs__tbody[data-expanded='true'] tr {
+    display: table-row;
+  }
+
+  .pd-specs__table-wrap table {
+    width: 100%;
+    min-width: 28rem;
+    border-collapse: collapse;
+  }
+
+  .pd-specs__table-wrap thead th {
+    padding: var(--space-3) var(--space-4);
+    background: #eaf3f8;
+    color: #1d587a;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    border-bottom: 2px solid #2c83bd;
+  }
+
+  .pd-specs__table-wrap thead th.pd-specs__col-label {
+    color: #718998;
+    font-weight: 400;
+    background: #f5fafd;
+    border-bottom: 2px solid #cfe2ee;
+  }
+
+  .pd-specs__table-wrap tr {
+    border-bottom: 1px solid #e2ebf0;
+  }
+
+  .pd-specs__table-wrap tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .pd-specs__table-wrap th,
+  .pd-specs__table-wrap td {
+    padding: var(--space-4);
+    text-align: left;
+    font-size: var(--text-sm);
+  }
+
+  .pd-specs__table-wrap tbody th {
+    color: #718998;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .pd-specs__table-wrap td {
+    color: #17364a;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .pd-specs__dash {
+    color: #a0b3bf;
+    font-weight: 400;
+  }
+
+  .pd-specs__more {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-3);
+  }
+
+  .pd-specs__more[hidden] {
+    display: none;
+  }
+
+  html:not([data-js]) .pd-specs__more {
+    display: none;
+  }
+
+  .pd-specs__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid #cfe2ee;
+    border-radius: var(--radius-pill);
+    background: var(--color-light-surface);
+    color: #1a6faa;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .pd-specs__toggle:hover {
+    border-color: #9dc7e0;
+    background: #eaf3f8;
+  }
+
+  .pd-specs__toggle:focus-visible {
+    outline: 2px solid #1a6faa;
+    outline-offset: 2px;
+  }
+
+  .pd-specs__toggle-icon {
+    width: 1rem;
+    height: 1rem;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .pd-specs__toggle[aria-expanded='true'] .pd-specs__toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    .pd-specs__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .pd-specs__summary {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .pd-specs__summary-item {
+      padding: 0 0 0 var(--space-4);
+    }
+
+    .pd-specs__summary-item:first-child {
+      padding-left: var(--space-4);
+    }
+  }
+  @media (max-width: 639px) {
+    .pd-specs__toggle {
+      width: 100%;
+    }
+
+    /* 手机上不横向滚动：三列按可用宽度收缩，数值换行显示。 */
+    .pd-specs__table-wrap table {
+      min-width: 0;
+    }
+
+    .pd-specs__table-wrap thead th,
+    .pd-specs__table-wrap th,
+    .pd-specs__table-wrap td {
+      padding: var(--space-2);
+      font-size: 0.75rem;
+    }
+
+    .pd-specs__table-wrap tbody th {
+      width: 34%;
+      white-space: normal;
+    }
+  }
+</style>

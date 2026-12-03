@@ -1,0 +1,23 @@
+---
+import { text } from '@/components/config/helpers';
+import type { ProductDetailConfig } from '@/lib/content';
+import ProductDetailApplications from './ProductDetailApplications.astro';
+import ProductDetailCta from './ProductDetailCta.astro';
+import ProductDetailHero from './ProductDetailHero.astro';
+import ProductDetailRelated from './ProductDetailRelated.astro';
+import ProductDetailSpecs from './ProductDetailSpecs.astro';
+
+interface Props {
+  product: ProductDetailConfig;
+}
+
+const { product } = Astro.props;
+---
+
+<article class="pd-page">
+  <ProductDetailHero hero={product.hero} />
+  <ProductDetailSpecs specs={product.specs} products={product.products} />
+  <ProductDetailApplications applications={product.applications} />
+  <ProductDetailRelated related={product.related} />
+  <ProductDetailCta cta={product.cta} />
+</article>

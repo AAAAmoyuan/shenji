@@ -1,0 +1,91 @@
+---
+import Container from '@/components/Container.astro';
+import type { AcousticPerformanceConfig } from '@/lib/content';
+import AcousticChart from './AcousticChart.astro';
+
+interface Props {
+  config: AcousticPerformanceConfig;
+}
+
+const { config } = Astro.props;
+---
+
+<section id="solutions-acoustic" class="sol-acoustic" aria-labelledby="sol-acoustic-title">
+  <Container>
+    <header class="sol-acoustic__head">
+      <p class="sol-acoustic__eyebrow">{config.eyebrow}</p>
+      <h2 id="sol-acoustic-title">{config.title}</h2>
+      <p class="sol-acoustic__intro">{config.intro}</p>
+    </header>
+    <ul class="sol-acoustic__grid">
+      {config.charts.map((chart) => <li><AcousticChart chart={chart} /></li>)}
+    </ul>
+    <p class="sol-acoustic__note">{config.footerNote}</p>
+  </Container>
+</section>
+
+<style>
+  .sol-acoustic {
+    padding-block: var(--section-space);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .sol-acoustic__head {
+    margin-bottom: var(--space-8);
+  }
+
+  .sol-acoustic__eyebrow {
+    margin: 0 0 var(--space-3);
+    color: #2c83bd;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .sol-acoustic__head h2 {
+    margin: 0;
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+  }
+
+  .sol-acoustic__intro {
+    margin: var(--space-4) 0 0;
+    max-width: 42rem;
+    color: var(--color-light-muted);
+    line-height: 1.85;
+  }
+
+  .sol-acoustic__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sol-acoustic__grid li {
+    min-width: 0;
+  }
+
+  .sol-acoustic__note {
+    margin: var(--space-6) 0 0;
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 1023px) {
+    .sol-acoustic__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sol-acoustic__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

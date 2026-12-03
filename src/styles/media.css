@@ -1,0 +1,9 @@
+/* Breakpoint tokens for media queries. Values live only here. */
+@custom-media --bp-sm (min-width: 30em);
+@custom-media --bp-md (min-width: 48em);
+@custom-media --bp-lg (min-width: 64em);
+@custom-media --bp-xl (min-width: 90em);
+
+/* Navigation-specific: compact desktop and full desktop. */
+@custom-media --bp-nav-compact (min-width: 64em) and (max-width: 79.99em);
+@custom-media --bp-nav-full (min-width: 80em);

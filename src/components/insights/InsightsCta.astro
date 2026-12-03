@@ -1,0 +1,159 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { InsightsCtaConfig } from '@/lib/content';
+
+interface Props {
+  cta: InsightsCtaConfig;
+}
+
+const { cta } = Astro.props;
+---
+
+<section class="insights-cta" aria-labelledby="insights-cta-title">
+  <div class="insights-cta__media" aria-hidden="true">
+    <ConfigImage
+      asset={cta.backgroundImage}
+      loading="lazy"
+      sizes="100vw"
+      tone="dark"
+    />
+  </div>
+  <div class="insights-cta__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="insights-cta__content">
+      <h2 class="insights-cta__title" id="insights-cta-title">{text(cta.title)}</h2>
+      <p class="insights-cta__description">{text(cta.description)}</p>
+      <a class="insights-cta__button" href={cta.href}>
+        <span>{text(cta.buttonLabel)}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .insights-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(17rem, 28vw, 23rem);
+    overflow: hidden;
+    padding-block: var(--space-10);
+    background: var(--color-solution-bg);
+    color: var(--color-text);
+  }
+
+  .insights-cta__media,
+  .insights-cta__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .insights-cta__media {
+    z-index: 0;
+  }
+
+  .insights-cta__media :global(img),
+  .insights-cta__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 50%;
+  }
+
+  .insights-cta__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .insights-cta__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--container-pad);
+    top: auto;
+    bottom: var(--space-4);
+  }
+
+  .insights-cta__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(5 11 19 / 96%) 0%,
+        rgb(5 11 19 / 82%) 42%,
+        rgb(5 11 19 / 28%) 74%,
+        rgb(5 11 19 / 8%) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgb(5 11 19 / 18%) 0%,
+        transparent 48%,
+        rgb(5 11 19 / 48%) 100%
+      );
+  }
+
+  .insights-cta__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 34rem;
+  }
+
+  .insights-cta__title {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    line-height: var(--leading-tight);
+  }
+
+  .insights-cta__description {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .insights-cta__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    justify-self: start;
+    min-height: 2.75rem;
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .insights-cta__button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  @media (width < 48em) {
+    .insights-cta {
+      align-items: flex-end;
+      min-height: 20rem;
+      padding-block: var(--space-8);
+    }
+
+    .insights-cta__scrim {
+      background:
+        linear-gradient(
+          180deg,
+          rgb(5 11 19 / 20%) 0%,
+          rgb(5 11 19 / 74%) 52%,
+          rgb(5 11 19 / 96%) 100%
+        );
+    }
+
+    .insights-cta__media :global(.config-image__preview) {
+      top: var(--space-3);
+      bottom: auto;
+    }
+  }
+</style>

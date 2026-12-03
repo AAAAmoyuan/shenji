@@ -1,0 +1,138 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { SolutionsPrincipleConfig } from '@/lib/content';
+import SolutionsIntro from './SolutionsIntro.astro';
+
+interface Props {
+  principle: SolutionsPrincipleConfig;
+}
+
+const { principle } = Astro.props;
+---
+
+<section id="solutions-principle" class="sol-principle" aria-labelledby="solutions-principle-title">
+  <Container>
+    <div class="sol-principle__layout">
+      <SolutionsIntro
+        eyebrow={principle.eyebrow}
+        title={principle.title}
+        description={principle.description}
+        link={principle.link}
+        headingId="solutions-principle-title"
+      />
+
+      <div class="sol-principle__flow">
+        {
+          principle.steps.flatMap((step, index) => {
+            const card = (
+              <article class="principle-card">
+                <div class="principle-card__image">
+                  <ConfigImage
+                    asset={step.image}
+                    sizes="(min-width: 64em) 20vw, (min-width: 48em) 30vw, 100vw"
+                  />
+                </div>
+                <h3>{text(step.title)}</h3>
+                <p>
+                  {step.description.map((line) => (
+                    <span>{text(line)}</span>
+                  ))}
+                </p>
+              </article>
+            );
+            return index < principle.steps.length - 1
+              ? [card, <span class="principle-arrow" aria-hidden="true">→</span>]
+              : [card];
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .sol-principle {
+    padding-block: var(--section-space);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+  }
+
+  .sol-principle__layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .sol-principle__flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .principle-card {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .principle-card__image {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-light-border);
+  }
+
+  .principle-card h3 {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+  }
+
+  .principle-card p {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .principle-arrow {
+    display: none;
+    align-self: center;
+    color: var(--color-light-accent);
+    font-size: var(--text-2xl);
+    line-height: 1;
+  }
+
+  @media (--bp-md) {
+    .sol-principle__flow {
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+    }
+
+    .principle-arrow {
+      display: block;
+      margin-top: 6rem;
+    }
+  }
+
+  @media (--bp-lg) {
+    .sol-principle__layout {
+      grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 2.28fr);
+      gap: var(--space-10);
+    }
+  }
+
+  @media (width < 48em) {
+    .sol-principle__flow {
+      gap: var(--space-5);
+    }
+
+    .principle-arrow {
+      display: block;
+      justify-self: center;
+      transform: rotate(90deg);
+    }
+  }
+</style>

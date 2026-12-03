@@ -1,0 +1,100 @@
+---
+import ConfigLink from '@/components/config/ConfigLink.astro';
+import { text } from '@/components/config/helpers';
+import type { ContentEntry, SeriesPageLink } from '@/lib/content';
+
+interface Props {
+  eyebrow: ContentEntry;
+  title: ContentEntry;
+  description: ContentEntry[];
+  link: SeriesPageLink;
+  tone?: 'light' | 'cool' | 'dark';
+  headingId?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  link,
+  tone = 'light',
+  headingId,
+} = Astro.props;
+const linkLabel = link.label ? text(link.label) : '了解更多';
+---
+
+<header class:list={['sol-intro', `sol-intro--${tone}`]}>
+  <p class="sol-intro__eyebrow">{text(eyebrow)}</p>
+  <h2 id={headingId} class="sol-intro__title">{text(title)}</h2>
+  <p class="sol-intro__description">
+    {
+      description.map((line) => (
+        <span>{text(line)}</span>
+      ))
+    }
+  </p>
+  {
+    link.behavior === 'link' && link.href ? (
+      <div class="sol-intro__link">
+        <ConfigLink link={link} tone={tone === 'dark' ? 'dark' : 'light'}>
+          <span>{linkLabel}</span>
+          <span aria-hidden="true">→</span>
+        </ConfigLink>
+      </div>
+    ) : null
+  }
+</header>
+
+<style>
+  .sol-intro {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .sol-intro__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sol-intro--light .sol-intro__eyebrow,
+  .sol-intro--cool .sol-intro__eyebrow {
+    color: var(--color-light-accent);
+  }
+
+  .sol-intro--dark .sol-intro__eyebrow {
+    color: var(--color-accent);
+  }
+
+  .sol-intro__title {
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    line-height: var(--leading-tight);
+  }
+
+  .sol-intro--light .sol-intro__title,
+  .sol-intro--cool .sol-intro__title {
+    color: var(--color-light-text);
+  }
+
+  .sol-intro__description {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .sol-intro--light .sol-intro__description,
+  .sol-intro--cool .sol-intro__description {
+    color: var(--color-light-muted);
+  }
+
+  .sol-intro--dark .sol-intro__description {
+    color: var(--color-text-muted);
+  }
+
+  .sol-intro__link {
+    margin-top: var(--space-1);
+  }
+</style>

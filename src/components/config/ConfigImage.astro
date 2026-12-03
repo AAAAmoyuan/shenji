@@ -1,0 +1,112 @@
+---
+import AssetImage from '@/components/AssetImage.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import type { SeriesPageAsset } from '@/lib/content';
+
+interface Props {
+  asset: SeriesPageAsset;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+  placeholderLabel?: string;
+  tone?: 'dark' | 'light';
+  compact?: boolean;
+  /** 封面类容器中使用：占位只显示一行标签，不显示 key 与长说明。 */
+  bare?: boolean;
+}
+
+const {
+  asset,
+  sizes,
+  loading = 'lazy',
+  class: className,
+  placeholderLabel,
+  tone = 'light',
+  compact = false,
+  bare = false,
+} = Astro.props;
+---
+
+<div class:list={['config-image', className]}>
+  {
+    asset.assetKey ? (
+      <AssetImage
+        assetKey={asset.assetKey}
+        sizes={sizes}
+        loading={loading}
+        tone={tone}
+        compact={compact}
+      />
+    ) : (
+      <Placeholder
+        kind="image"
+        keyName="site.asset.missing"
+        label={compact || bare ? '图片待补充' : (placeholderLabel ?? asset.note ?? '待补充')}
+        tone={tone}
+        compact={compact}
+        bare={bare}
+      />
+    )
+  }
+  {
+    asset.preview && (
+      <span class="config-image__preview">开发预览 · 非最终素材</span>
+    )
+  }
+</div>
+
+<style>
+  .config-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-light-border);
+  }
+
+  .config-image :global(img),
+  .config-image :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .config-image :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .config-image__preview {
+    position: absolute;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-header-bg);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  /* 卡片类容器里的占位：只留一行短标签，避免 key 与长说明遮挡卡片标题。 */
+  .config-image :global(.placeholder.placeholder--bare) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: rgb(255 255 255 / 45%);
+  }
+
+  .config-image :global(.placeholder.placeholder--bare > .placeholder__kind),
+  .config-image :global(.placeholder.placeholder--bare > .placeholder__key) {
+    display: none;
+  }
+
+  .config-image :global(.placeholder.placeholder--bare > .placeholder__label) {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: rgb(255 255 255 / 55%);
+  }
+</style>

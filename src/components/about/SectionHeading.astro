@@ -1,0 +1,74 @@
+---
+import { text } from '@/components/config/helpers';
+import type { ContentEntry } from '@/lib/content';
+
+interface Props {
+  number: ContentEntry;
+  title: ContentEntry;
+  english: ContentEntry;
+  headingId?: string;
+  tone?: 'light' | 'dark';
+}
+
+const { number, title, english, headingId, tone = 'light' } = Astro.props;
+---
+
+<header class:list={['about-heading', `about-heading--${tone}`]}>
+  <span class="about-heading__number" aria-hidden="true">{text(number)}</span>
+  <div class="about-heading__body">
+    <h2 class="about-heading__title" id={headingId}>{text(title)}</h2>
+    <p class="about-heading__english">{text(english)}</p>
+  </div>
+</header>
+
+<style>
+  .about-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .about-heading--light {
+    color: var(--color-light-text);
+  }
+
+  .about-heading--dark {
+    color: var(--color-text);
+  }
+
+  .about-heading__number {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--color-light-accent);
+  }
+
+  .about-heading--dark .about-heading__number {
+    color: var(--color-accent);
+  }
+
+  .about-heading__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .about-heading__title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.01em;
+  }
+
+  .about-heading__english {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-light-muted);
+  }
+
+  .about-heading--dark .about-heading__english {
+    color: var(--color-text-muted);
+  }
+</style>

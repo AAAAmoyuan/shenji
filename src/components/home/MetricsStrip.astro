@@ -1,0 +1,133 @@
+---
+import Container from '@/components/Container.astro';
+import Value from '@/components/Value.astro';
+import type { PageContent } from '@/lib/content';
+import { entryOf } from './entries';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+const heading = entryOf(page, 'home.metrics.heading');
+const closing = entryOf(page, 'home.metrics.closing');
+
+const metrics = Array.from({ length: 6 }, (_, index) => {
+  const number = index + 1;
+  return {
+    value: entryOf(page, `home.metrics.${number}.value`),
+    label: entryOf(page, `home.metrics.${number}.label`),
+  };
+});
+---
+
+<section class="metrics">
+  <Container>
+    <h2 class="visually-hidden"><Value entry={heading} /></h2>
+    <div class="metrics__grid">
+      {
+        metrics.map((metric) => (
+          <div class="metric">
+            <p class="metric__value"><Value entry={metric.value} /></p>
+            <p class="metric__label"><Value entry={metric.label} /></p>
+          </div>
+        ))
+      }
+      <div class="metrics__closing">
+        <p class="metrics__closing-text"><Value entry={closing} /></p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .metrics {
+    padding-top: clamp(1.5rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--color-light-border);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .metrics__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-4);
+    border-bottom: 1px solid var(--color-light-border);
+  }
+
+  .metric:nth-child(odd) {
+    border-right: 1px solid var(--color-light-border);
+  }
+
+  .metric__value {
+    color: var(--color-light-text);
+    font-size: clamp(1.25rem, 2.8vw, 2rem);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+  }
+
+  .metric__label {
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    letter-spacing: 0.01em;
+  }
+
+  .metrics__closing {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    padding: var(--space-6) var(--space-4);
+    border-bottom: 1px solid var(--color-light-border);
+  }
+
+  .metrics__closing-text {
+    color: var(--color-light-text);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  @media (--bp-md) {
+    .metrics__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .metric:nth-child(odd) {
+      border-right: 0;
+    }
+
+    .metric:not(:nth-child(3n)) {
+      border-right: 1px solid var(--color-light-border);
+    }
+
+    .metrics__closing {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (--bp-lg) {
+    .metrics__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(10rem, 1.2fr);
+    }
+
+    .metric {
+      border-bottom: 0;
+    }
+
+    .metric:not(:last-of-type) {
+      border-right: 1px solid var(--color-light-border);
+    }
+
+    .metrics__closing {
+      grid-column: auto;
+      border-bottom: 0;
+      border-left: 1px solid var(--color-light-border);
+      padding-left: var(--space-6);
+    }
+  }
+</style>

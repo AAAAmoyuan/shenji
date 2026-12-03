@@ -1,0 +1,47 @@
+---
+import Placeholder from '@/components/Placeholder.astro';
+import ResponsiveImage from '@/components/ResponsiveImage.astro';
+import { getAsset } from '@/lib/assets';
+
+interface Props {
+  assetKey: string;
+  loading?: 'lazy' | 'eager';
+  sizes?: string;
+  class?: string;
+  tone?: 'dark' | 'light';
+  compact?: boolean;
+}
+
+const {
+  assetKey,
+  loading = 'lazy',
+  sizes,
+  class: className,
+  tone = 'dark',
+  compact = false,
+} = Astro.props;
+const asset = getAsset(assetKey);
+---
+
+{
+  asset.status === 'ready' && asset.src ? (
+    <ResponsiveImage
+      src={asset.src}
+      alt={asset.alt}
+      width={asset.width ?? 1200}
+      height={asset.height ?? 800}
+      loading={loading}
+      sizes={sizes}
+      class={className}
+    />
+  ) : (
+    <Placeholder
+      kind="image"
+      keyName={assetKey}
+      label={compact ? '图片待补充' : (asset.note ?? asset.alt)}
+      class={className}
+      tone={tone}
+      compact={compact}
+    />
+  )
+}

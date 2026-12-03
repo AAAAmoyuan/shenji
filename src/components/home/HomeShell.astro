@@ -1,0 +1,57 @@
+---
+import Container from '@/components/Container.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Value from '@/components/Value.astro';
+import { homeConfig } from '@/content/home-config';
+import type { PageContent } from '@/lib/content';
+import { homeComponents } from './registry';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+const components = homeConfig.components;
+const headingComponents = components.filter((component) => component.isPageHeading);
+
+if (components.length > 0 && headingComponents.length !== 1) {
+  throw new Error(
+    `[home] Exactly one heading component is required, found ${headingComponents.length}`,
+  );
+}
+
+for (const component of components) {
+  if (!homeComponents[component.id]) {
+    throw new Error(`[home] Unknown home component id: "${component.id}"`);
+  }
+}
+---
+
+{
+  components.length === 0 ? (
+    <section class="home-empty">
+      <Container>
+        <h1><Value entry={page.title} /></h1>
+        <p>首页组件待配置。</p>
+        <Placeholder kind="list" keyName="home.components" count={3} />
+      </Container>
+    </section>
+  ) : (
+    components.map((component) => {
+      const Component = homeComponents[component.id];
+      return <Component page={page} />;
+    })
+  )
+}
+
+<style>
+  .home-empty {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: calc(var(--header-height) + var(--space-10)) var(--space-10);
+  }
+
+  .home-empty p {
+    color: var(--color-text-muted);
+  }
+</style>

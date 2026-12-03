@@ -1,0 +1,164 @@
+---
+import Container from '@/components/Container.astro';
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import PendingTag from '@/components/config/PendingTag.astro';
+import { text } from '@/components/config/helpers';
+import type { ProductDetailRelatedConfig } from '@/lib/content';
+
+interface Props {
+  related: ProductDetailRelatedConfig;
+}
+
+const { related } = Astro.props;
+---
+
+<section class="pd-related" aria-labelledby="pd-related-title">
+  <Container>
+    <div class="pd-related__head">
+      <p class="pd-eyebrow">{text(related.eyebrow)}</p>
+      <h2 id="pd-related-title">{text(related.title)}</h2>
+    </div>
+    <ul class="pd-related__grid">
+      {
+        related.items.map((item) => {
+          const inner = (
+            <>
+              <div class="pd-related__image">
+                <ConfigImage
+                  asset={item.image}
+                  compact
+                  tone="dark"
+                  placeholderLabel={`${text(item.model)} 材料图待确认`}
+                />
+              </div>
+              <div class="pd-related__meta">
+                <span class="pd-related__model">{text(item.model)}</span>
+                {item.description.status === 'ready' ? (
+                  <p>{text(item.description)}</p>
+                ) : (
+                  <p>
+                    <PendingTag note={item.description.note} tone="dark" label="待确认" />
+                  </p>
+                )}
+              </div>
+              <span class="pd-related__arrow" aria-hidden="true">→</span>
+            </>
+          );
+
+          return (
+            <li>
+              {item.url.href ? (
+                <a class="pd-related__card" href={item.url.href}>{inner}</a>
+              ) : (
+                <div class="pd-related__card">{inner}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .pd-related {
+    padding-block: var(--section-space);
+    background: #071b2a;
+    color: #f4f8fb;
+  }
+
+  .pd-eyebrow {
+    margin: 0 0 var(--space-3);
+    color: #76b9e2;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .pd-related__head h2 {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+
+  .pd-related__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pd-related__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid rgb(151 208 239 / 30%);
+    border-radius: var(--radius-sm);
+    background: rgb(11 39 56 / 72%);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  a.pd-related__card:hover {
+    border-color: #76b9e2;
+    background: #123b54;
+    transform: translateY(-4px);
+  }
+
+  .pd-related__image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: #0b2738;
+  }
+
+  .pd-related__meta {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+
+  .pd-related__model {
+    color: #79bde3;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+  }
+
+  .pd-related__meta p {
+    margin: var(--space-2) 0 0;
+    color: #91afbf;
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  .pd-related__arrow {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    color: #79bde3;
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 1024px) {
+    .pd-related__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pd-related__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.pd-related__card {
+      transition: none;
+    }
+  }
+</style>

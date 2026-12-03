@@ -1,0 +1,100 @@
+---
+import ConfigLink from '@/components/config/ConfigLink.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { InsightsTopicsConfig } from '@/lib/content';
+import TopicCard from './TopicCard.astro';
+
+interface Props {
+  topics: InsightsTopicsConfig;
+}
+
+const { topics } = Astro.props;
+const moreLabel = topics.moreLink.label
+  ? text(topics.moreLink.label)
+  : '查看全部专题';
+---
+
+<section id="insights-topics" class="insights-topics" aria-labelledby="insights-topics-title">
+  <Container>
+    <div class="insights-topics__head">
+      <div class="insights-topics__heading">
+        <h2 id="insights-topics-title" class="insights-topics__title">
+          {text(topics.title)}
+        </h2>
+        <p class="insights-topics__english">{text(topics.english)}</p>
+      </div>
+
+      <ConfigLink link={topics.moreLink} tone="light">
+        <span>{moreLabel}</span>
+        <span aria-hidden="true">→</span>
+      </ConfigLink>
+    </div>
+
+    <ul class="insights-topics__grid">
+      {
+        topics.items.map((topic, index) => (
+          <li>
+            <TopicCard topic={topic} index={String(index + 1).padStart(2, '0')} />
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .insights-topics {
+    padding-block: var(--section-space);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .insights-topics__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .insights-topics__heading {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .insights-topics__title {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  }
+
+  .insights-topics__english {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .insights-topics__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (--bp-md) {
+    .insights-topics__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--bp-lg) {
+    .insights-topics__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import Placeholder from '@/components/Placeholder.astro';
+import type { ContentEntry, PlaceholderKind } from '@/lib/content';
+
+interface Props {
+  entry: ContentEntry;
+  kind?: PlaceholderKind;
+  label?: string;
+}
+
+const { entry, kind, label } = Astro.props;
+---
+
+{
+  entry.status === 'ready' ? (
+    Astro.slots.has('default') ? (
+      <slot />
+    ) : (
+      <span class="value">{entry.value}</span>
+    )
+  ) : (
+    <Placeholder
+      kind={kind ?? entry.kind ?? 'text'}
+      keyName={entry.key}
+      label={label}
+    />
+  )
+}
+
+<style>
+  .value {
+    display: inline;
+  }
+</style>

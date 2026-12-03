@@ -1,0 +1,80 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import Container from '@/components/Container.astro';
+import type { AboutProfileConfig } from '@/lib/content';
+import AboutAction from './AboutAction.astro';
+import AboutText from './AboutText.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  profile: AboutProfileConfig;
+}
+
+const { profile } = Astro.props;
+---
+
+<section id="about-profile" class="about-profile" aria-labelledby="about-profile-title">
+  <Container>
+    <div class="about-profile__layout">
+      <div class="about-profile__copy">
+        <SectionHeading
+          number={profile.number}
+          title={profile.title}
+          english={profile.english}
+          headingId="about-profile-title"
+        />
+        <AboutText entries={profile.body} />
+        <AboutAction link={profile.action} />
+      </div>
+
+      <div class="about-profile__media">
+        <ConfigImage
+          asset={profile.image}
+          sizes="(min-width: 64em) 40vw, 100vw"
+        />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .about-profile {
+    padding-block: var(--section-space);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .about-profile__layout {
+    display: grid;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .about-profile__copy {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .about-profile__media {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-light-border);
+  }
+
+  .about-profile__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (--bp-lg) {
+    .about-profile__layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-12);
+    }
+  }
+</style>

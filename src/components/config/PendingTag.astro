@@ -1,0 +1,44 @@
+---
+interface Props {
+  tone?: 'light' | 'dark';
+  note?: string;
+  label?: string;
+}
+
+const { tone = 'light', note, label = '待确认' } = Astro.props;
+---
+
+<span
+  class:list={['pending-tag', `pending-tag--${tone}`]}
+  title={note}
+  aria-label={note ? `待确认：${note}` : '待确认'}
+>
+  {label}
+</span>
+
+<style>
+  .pending-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.25rem;
+    padding: 0 var(--space-2);
+    border: 1px dashed currentColor;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .pending-tag--light {
+    color: var(--color-light-muted);
+    background: var(--color-light-surface);
+    border-color: var(--color-light-border);
+  }
+
+  .pending-tag--dark {
+    color: var(--color-placeholder-text);
+    background: var(--color-placeholder-bg);
+    border-color: var(--color-placeholder-border);
+  }
+</style>

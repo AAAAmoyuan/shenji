@@ -1,0 +1,129 @@
+---
+export interface Column {
+  key: string;
+  label: string;
+  align?: 'left' | 'right';
+}
+
+interface Props {
+  columns: Column[];
+  rows: Record<string, unknown>[];
+  caption?: string;
+  emptyText?: string;
+  tone?: 'dark' | 'light';
+}
+
+const {
+  columns,
+  rows,
+  caption,
+  emptyText = '暂无数据',
+  tone = 'dark',
+} = Astro.props;
+---
+
+<div
+  class:list={['table-scroll', `table-scroll--${tone}`]}
+  tabindex="0"
+  role="region"
+  aria-label={caption ?? '数据表格'}
+>
+  <table>
+    {caption && <caption class="visually-hidden">{caption}</caption>}
+    <thead>
+      <tr>
+        {
+          columns.map((column) => (
+            <th scope="col" class:list={{ 'is-right': column.align === 'right' }}>
+              {column.label}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.length > 0 ? (
+          rows.map((row) => (
+            <tr>
+              {columns.map((column) => (
+                <td class:list={{ 'is-right': column.align === 'right' }}>
+                  {String(row[column.key] ?? '')}
+                </td>
+              ))}
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colspan={columns.length} class="is-empty">
+              {emptyText}
+            </td>
+          </tr>
+        )
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--color-surface-raised);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .is-right {
+    text-align: right;
+  }
+
+  .is-empty {
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .table-scroll--light {
+    border-color: var(--color-light-border);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+  }
+
+  .table-scroll--light th,
+  .table-scroll--light td {
+    border-bottom-color: var(--color-light-border);
+  }
+
+  .table-scroll--light th {
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .table-scroll--light .is-empty {
+    color: var(--color-light-muted);
+  }
+</style>

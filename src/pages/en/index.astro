@@ -1,0 +1,43 @@
+---
+import Container from '@/components/Container.astro';
+import Link from '@/components/Link.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="英文版待补充"
+  description="英文版内容正在准备中。"
+  noindex
+>
+  <Container>
+    <section class="en-placeholder">
+      <p class="en-placeholder__eyebrow">/en/</p>
+      <h1>英文版待补充</h1>
+      <p>当前仅提供中文版。英文版内容准备中，本页不展示机器翻译或占位英文文案。</p>
+      <p><Link href="/">返回中文首页</Link></p>
+    </section>
+  </Container>
+</SiteLayout>
+
+<style>
+  .en-placeholder {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 40rem;
+    padding-block: var(--space-12);
+  }
+
+  .en-placeholder__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .en-placeholder h1 {
+    font-size: var(--text-display);
+  }
+
+  .en-placeholder p {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+import Container from '@/components/Container.astro';
+import Link from '@/components/Link.astro';
+import { getNavRoutes } from '@/lib/routes';
+
+const routes = getNavRoutes();
+---
+
+<Container>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <strong>深圳声玑科技有限公司</strong>
+      <p>以材料创新，拓展声学边界</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="页脚导航">
+      <ul>
+        {
+          routes.map((route) => (
+            <li>
+              <a href={route.path}>{route.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="footer-contact">
+      <p>联系人：杨磊</p>
+      <p>电话：<a href="tel:13675604767">13675604767</a></p>
+      <p>
+        企业邮箱：
+        <span class="inline-placeholder" data-placeholder-key="contact.email">待补充</span>
+      </p>
+      <p>
+        公司地址：
+        <span class="inline-placeholder" data-placeholder-key="contact.address">待补充</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <span>© 2026 深圳声玑科技有限公司（shengji）</span>
+    <span>
+      备案号：
+      <span class="inline-placeholder" data-placeholder-key="legal.icp">待补充</span>
+    </span>
+    <Link href="/legal/privacy/">隐私政策</Link>
+    <Link href="/legal/terms/">法律条款</Link>
+  </div>
+</Container>
+
+<style>
+  .footer-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .footer-brand strong {
+    font-size: var(--text-lg);
+  }
+
+  .footer-brand p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .footer-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-contact {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--color-text);
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .inline-placeholder {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border: 1px dashed var(--color-placeholder-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-placeholder-text);
+    font-family: var(--font-mono);
+  }
+
+  @media (--bp-md) {
+    .footer-grid {
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+  }
+</style>

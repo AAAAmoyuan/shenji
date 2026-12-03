@@ -1,0 +1,13 @@
+# Normalize line endings: commit LF, check out per platform.
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.zip binary

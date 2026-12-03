@@ -1,0 +1,164 @@
+---
+import Container from '@/components/Container.astro';
+import type { SeriesRowConfig } from '@/lib/content';
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import ConfigLink from '@/components/config/ConfigLink.astro';
+import { text } from '@/components/config/helpers';
+
+interface Props {
+  row: SeriesRowConfig;
+}
+
+const { row } = Astro.props;
+const detailLabel = row.detailLink.label ? text(row.detailLink.label) : '查看详情';
+const headingId = `series-${row.id}-title`;
+---
+
+<section
+  class:list={['series-row', `series-row--${row.tone}`]}
+  aria-labelledby={headingId}
+>
+  <Container>
+    <div class="series-row__grid">
+      <div class="series-row__left">
+        <p class="series-row__code">{row.code}</p>
+        <h2 id={headingId} class="series-row__name">{text(row.name)}</h2>
+        <p class="series-row__subtitle">{text(row.subtitle)}</p>
+        <p class="series-row__description">
+          {
+            row.description.map((line) => (
+              <span>{text(line)}</span>
+            ))
+          }
+        </p>
+        <div class="series-row__detail">
+          <ConfigLink link={row.detailLink}>
+            <span>{detailLabel}</span>
+            <span aria-hidden="true">→</span>
+          </ConfigLink>
+        </div>
+      </div>
+
+      <figure class="series-row__material">
+        <div class="series-row__material-image">
+          <ConfigImage
+            asset={row.materialImage}
+            loading="eager"
+            sizes="(min-width: 64em) 22rem, (min-width: 48em) 22rem, 80vw"
+          />
+        </div>
+        <figcaption>{text(row.materialCaption)}</figcaption>
+      </figure>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .series-row {
+    padding-block: var(--section-space);
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .series-row--light {
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .series-row--cool {
+    background: var(--color-series-cool-bg);
+    border-top-color: var(--color-series-cool-border);
+    color: var(--color-light-text);
+  }
+
+  .series-row__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+    max-width: 54rem;
+    margin-inline: auto;
+  }
+
+  .series-row__left {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .series-row__code {
+    color: var(--color-light-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .series-row__name {
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    line-height: var(--leading-tight);
+  }
+
+  .series-row__subtitle {
+    color: var(--color-light-text);
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+  }
+
+  .series-row__description {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .series-row__detail {
+    margin-top: var(--space-2);
+    justify-self: start;
+  }
+
+  .series-row__material {
+    display: grid;
+    gap: var(--space-2);
+    width: 100%;
+    max-width: 24rem;
+    margin: 0;
+    justify-self: center;
+  }
+
+  /* 三张材料图均为 3:4 竖幅产品摄影，容器保持同比例避免裁切。 */
+  .series-row__material-image {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-lg);
+    background: var(--color-light-border);
+  }
+
+  .series-row__material figcaption {
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  @media (--bp-md) {
+    .series-row__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .series-row__material {
+      justify-self: end;
+    }
+  }
+
+  @media (--bp-lg) {
+    .series-row {
+      padding-block: calc(var(--section-space) * 0.75);
+    }
+
+    .series-row__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

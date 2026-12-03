@@ -1,0 +1,76 @@
+---
+import AssetImage from '@/components/AssetImage.astro';
+import type { SeriesPageAsset } from '@/lib/content';
+
+interface Props {
+  icon: SeriesPageAsset;
+  tone?: 'light' | 'dark';
+  label?: string;
+}
+
+const { icon, tone = 'light', label = '图标' } = Astro.props;
+---
+
+<span
+  class:list={['icon-slot', `icon-slot--${tone}`]}
+  role="img"
+  aria-label={`${label}待确认`}
+  title={icon.note}
+  data-icon-pending="true"
+>
+  <span class="icon-slot__shape" aria-hidden="true">
+    {
+      icon.assetKey ? (
+        <AssetImage assetKey={icon.assetKey} sizes="56px" />
+      ) : (
+        <span class="icon-slot__inner"></span>
+      )
+    }
+  </span>
+  <span class="visually-hidden">图标资源待确认</span>
+</span>
+
+<style>
+  .icon-slot {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .icon-slot__shape {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.75rem;
+    clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  }
+
+  .icon-slot--light .icon-slot__shape {
+    background: var(--color-light-surface);
+  }
+
+  .icon-slot--dark .icon-slot__shape {
+    background: var(--color-solution-raised);
+  }
+
+  .icon-slot__shape :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .icon-slot__inner {
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1px dashed currentColor;
+    border-radius: var(--radius-sm);
+    opacity: 0.7;
+  }
+
+  .icon-slot--light .icon-slot__inner {
+    color: var(--color-light-accent);
+  }
+
+  .icon-slot--dark .icon-slot__inner {
+    color: var(--color-accent);
+  }
+</style>

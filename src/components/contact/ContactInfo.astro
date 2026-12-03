@@ -1,0 +1,199 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import type { ContactInfoConfig } from '@/lib/content';
+import ContactHeading from './ContactHeading.astro';
+import ContactIcon from './ContactIcon.astro';
+
+interface Props {
+  info: ContactInfoConfig;
+}
+
+const { info } = Astro.props;
+---
+
+<section id="contact-info" class="contact-info" aria-labelledby="contact-info-title">
+  <Container>
+    <div class="contact-info__layout">
+      <div class="contact-info__body">
+        <ContactHeading
+          number={info.number}
+          title={info.title}
+          english={info.english}
+          headingId="contact-info-title"
+        />
+
+        <ul class="contact-info__list">
+          {
+            info.items.map((item) => (
+              <li class="contact-info__item" data-contact-item={item.icon}>
+                <span class="contact-info__icon">
+                  <ContactIcon name={item.icon} />
+                </span>
+                <div class="contact-info__text">
+                  <p class="contact-info__label">{text(item.label)}</p>
+                  <div class="contact-info__value">
+                    {
+                      item.link.behavior === 'link' && item.link.href ? (
+                        <a href={item.link.href}>
+                          {item.value.status === 'ready' ? (
+                            text(item.value)
+                          ) : (
+                            <Placeholder
+                              kind="text"
+                              keyName={item.value.key}
+                              label={`${text(item.label)}待确认`}
+                              tone="light"
+                              compact
+                            />
+                          )}
+                        </a>
+                      ) : item.value.status === 'ready' ? (
+                        text(item.value)
+                      ) : (
+                        <Placeholder
+                          kind="text"
+                          keyName={item.value.key}
+                          label={`${text(item.label)}待确认`}
+                          tone="light"
+                          compact
+                        />
+                      )
+                    }
+                  </div>
+                  {item.secondary && (
+                    <p class="contact-info__secondary">
+                      {text(item.secondary)}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="contact-info__media">
+        <ConfigImage
+          asset={info.officeImage}
+          sizes="(min-width: 64em) 56vw, 100vw"
+          placeholderLabel="办公环境照片待确认"
+          tone="light"
+        />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .contact-info {
+    padding-block: var(--section-space);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .contact-info__layout {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact-info__body {
+    display: grid;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .contact-info__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-info__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .contact-info__item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .contact-info__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-light-accent);
+  }
+
+  .contact-info__text {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .contact-info__label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .contact-info__value {
+    color: var(--color-light-muted);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-info__value a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--color-light-text);
+  }
+
+  .contact-info__value a:hover {
+    color: var(--color-light-accent);
+  }
+
+  .contact-info__value :global(.placeholder) {
+    width: fit-content;
+    margin-top: var(--space-1);
+  }
+
+  .contact-info__secondary {
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+  }
+
+  .contact-info__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-light-border);
+  }
+
+  @media (--bp-lg) {
+    .contact-info__layout {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: var(--space-10);
+    }
+
+    .contact-info__media {
+      margin-top: var(--space-2);
+    }
+  }
+</style>

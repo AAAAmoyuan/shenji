@@ -1,0 +1,209 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { SolutionsProductSeriesConfig } from '@/lib/content';
+import SolutionsIntro from './SolutionsIntro.astro';
+
+interface Props {
+  productSeries: SolutionsProductSeriesConfig;
+}
+
+const { productSeries } = Astro.props;
+---
+
+<section
+  id="solutions-series"
+  class="sol-series"
+  aria-labelledby="solutions-series-title"
+>
+  <Container>
+    <div class="sol-series__layout">
+      <SolutionsIntro
+        eyebrow={productSeries.eyebrow}
+        title={productSeries.title}
+        description={productSeries.description}
+        link={productSeries.link}
+        tone="cool"
+        headingId="solutions-series-title"
+      />
+
+      <ul class="sol-series__cards">
+        {
+          productSeries.items.map((item) => (
+            <li class="product-series-card">
+              {
+                item.link.behavior === 'link' && item.link.href ? (
+                  <a
+                    href={item.link.href}
+                    class="product-series-card__media"
+                    title={item.link.label ? text(item.link.label) : undefined}
+                  >
+                    <ConfigImage
+                      asset={item.image}
+                      sizes="(min-width: 64em) 20vw, (min-width: 48em) 30vw, 100vw"
+                      compact
+                    />
+                    <div class="product-series-card__overlay">
+                      <div>
+                        <h3>{text(item.title)}</h3>
+                        <p>{text(item.subtitle)}</p>
+                      </div>
+                      <span class="product-series-card__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
+                  </a>
+                ) : (
+                  <div
+                    class="product-series-card__media"
+                    title={item.link.note}
+                  >
+                    <ConfigImage
+                      asset={item.image}
+                      sizes="(min-width: 64em) 20vw, (min-width: 48em) 30vw, 100vw"
+                      compact
+                    />
+                    <div class="product-series-card__overlay">
+                      <div>
+                        <h3>{text(item.title)}</h3>
+                        <p>{text(item.subtitle)}</p>
+                      </div>
+                      <span class="product-series-card__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
+                  </div>
+                )
+              }
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .sol-series {
+    padding-block: var(--section-space);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-text);
+    border-top: 1px solid var(--color-series-cool-border);
+  }
+
+  .sol-series__layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .sol-series__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product-series-card {
+    min-width: 0;
+  }
+
+  .product-series-card__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-solution-raised);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  a.product-series-card__media {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a.product-series-card__media:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 1.75rem -0.5rem rgba(23, 54, 74, 0.25);
+  }
+
+  .product-series-card__media :global(.config-image) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .product-series-card__media :global(img),
+  .product-series-card__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-series-card__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .product-series-card__media :global(.config-image__preview) {
+    display: none;
+  }
+
+  .product-series-card__overlay {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    color: var(--color-text);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--hero-scrim-mid) 45%,
+      var(--hero-scrim-start) 100%
+    );
+  }
+
+  .product-series-card__overlay h3 {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+  }
+
+  .product-series-card__overlay p {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .product-series-card__arrow {
+    flex: 0 0 auto;
+    color: var(--color-text);
+    font-size: var(--text-xl);
+    line-height: 1;
+  }
+
+  @media (--bp-md) {
+    .sol-series__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--bp-lg) {
+    .sol-series__layout {
+      grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 2.1fr);
+      gap: var(--space-10);
+      align-items: start;
+    }
+
+    .sol-series__cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import Container from '@/components/Container.astro';
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import PendingTag from '@/components/config/PendingTag.astro';
+import { text } from '@/components/config/helpers';
+import type { ProductDetailApplicationsConfig } from '@/lib/content';
+
+interface Props {
+  applications: ProductDetailApplicationsConfig;
+}
+
+const { applications } = Astro.props;
+---
+
+<section class="pd-apps" aria-labelledby="pd-apps-title">
+  <Container>
+    <div class="pd-apps__head">
+      <p class="pd-eyebrow">{text(applications.eyebrow)}</p>
+      <h2 id="pd-apps-title">{text(applications.title)}</h2>
+    </div>
+    <ul class="pd-apps__grid">
+      {
+        applications.items.map((item) => {
+          const inner = (
+            <>
+              <div class="pd-apps__image">
+                <ConfigImage
+                  asset={item.image}
+                  tone="light"
+                  placeholderLabel={`${text(item.title)}应用图待确认`}
+                />
+              </div>
+              <div class="pd-apps__body">
+                <h3>{text(item.title)}</h3>
+                {item.description.status === 'ready' ? (
+                  <p>{text(item.description)}</p>
+                ) : (
+                  <p>
+                    <PendingTag note={item.description.note} label="说明待确认" />
+                  </p>
+                )}
+              </div>
+              <span class="pd-apps__arrow" aria-hidden="true">→</span>
+            </>
+          );
+
+          return (
+            <li>
+              {item.url.href ? (
+                <a class="pd-apps__card" href={item.url.href}>{inner}</a>
+              ) : (
+                <div class="pd-apps__card">{inner}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .pd-apps {
+    padding-block: var(--section-space);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .pd-eyebrow {
+    margin: 0 0 var(--space-3);
+    color: #2c83bd;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .pd-apps__head h2 {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+
+  .pd-apps__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+    margin: var(--space-10) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pd-apps__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #d8e4ee;
+    border-radius: var(--radius-sm);
+    background: var(--color-light-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  a.pd-apps__card:hover {
+    transform: translateY(-4px);
+    border-color: #2c83bd;
+  }
+
+  .pd-apps__image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: #e3edf4;
+  }
+
+  .pd-apps__body {
+    padding: var(--space-5) var(--space-5) var(--space-8);
+  }
+
+  .pd-apps__body h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+
+  .pd-apps__body p {
+    margin: 0;
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .pd-apps__arrow {
+    position: absolute;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    color: #2c83bd;
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 1024px) {
+    .pd-apps__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pd-apps__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.pd-apps__card {
+      transition: none;
+    }
+  }
+</style>

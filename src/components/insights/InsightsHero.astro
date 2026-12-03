@@ -1,0 +1,175 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { InsightsHeroConfig } from '@/lib/content';
+
+interface Props {
+  hero: InsightsHeroConfig;
+}
+
+const { hero } = Astro.props;
+---
+
+<section
+  class="insights-hero"
+  aria-labelledby="insights-hero-title"
+  style={`--insights-hero-pos:${hero.backgroundPosition.value};`}
+>
+  <div class="insights-hero__media" aria-hidden="true">
+    <div class="insights-hero__image">
+      <ConfigImage
+        asset={hero.backgroundImage}
+        loading="eager"
+        sizes="100vw"
+        tone="dark"
+      />
+    </div>
+  </div>
+  <div class="insights-hero__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="insights-hero__content">
+      <p class="insights-hero__eyebrow">{text(hero.eyebrow)}</p>
+      <h1 class="insights-hero__title" id="insights-hero-title">
+        {text(hero.title)}
+      </h1>
+      <p class="insights-hero__description">
+        {hero.description.map((line) => <span>{text(line)}</span>)}
+      </p>
+      <span class="insights-hero__line" aria-hidden="true"></span>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .insights-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(24rem, 46vh, 31rem);
+    overflow: hidden;
+    padding-block: calc(var(--header-height) + var(--space-10)) var(--space-12);
+    background: var(--color-bg);
+  }
+
+  .insights-hero__media,
+  .insights-hero__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .insights-hero__media {
+    z-index: 0;
+  }
+
+  .insights-hero__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .insights-hero__media :global(img),
+  .insights-hero__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--insights-hero-pos, 72% 50%);
+  }
+
+  .insights-hero__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .insights-hero__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--container-pad);
+    top: auto;
+    bottom: var(--space-4);
+  }
+
+  .insights-hero__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 46%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--hero-scrim-end) 0%,
+        transparent 42%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .insights-hero__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 46rem;
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .insights-hero__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .insights-hero__title {
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.02em;
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  .insights-hero__description {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 38rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+  }
+
+  .insights-hero__description span {
+    display: block;
+  }
+
+  .insights-hero__line {
+    display: block;
+    width: 4.5rem;
+    height: 3px;
+    margin-top: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+  }
+
+  @media (width < 48em) {
+    .insights-hero {
+      align-items: flex-end;
+      min-height: clamp(24rem, 68vh, 32rem);
+    }
+
+    .insights-hero__content {
+      padding-bottom: var(--space-10);
+    }
+
+    .insights-hero__description {
+      font-size: var(--text-base);
+    }
+
+    .insights-hero__media :global(.config-image__preview) {
+      top: calc(var(--header-height) + var(--space-3));
+      bottom: auto;
+    }
+  }
+</style>

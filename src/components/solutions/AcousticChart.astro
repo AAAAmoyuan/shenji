@@ -1,0 +1,305 @@
+---
+import type {
+  AcousticChartAnnotation,
+  AcousticChartConfig,
+  AcousticChartPoint,
+  AcousticChartSeries,
+} from '@/lib/content';
+
+interface Props {
+  chart: AcousticChartConfig;
+}
+
+const { chart } = Astro.props;
+
+// ── 画布内部坐标 ──
+const INNER_W = 400;
+const INNER_H = 220;
+const MARGIN = { top: 22, right: 16, bottom: 28, left: 44 };
+const X0 = MARGIN.left;
+const X1 = INNER_W - MARGIN.right;
+const Y0 = MARGIN.top;
+const Y1 = INNER_H - MARGIN.bottom;
+const PLOT_W = X1 - X0;
+const PLOT_H = Y1 - Y0;
+
+// ── 对数刻度 X 轴映射 ──
+const xMin = Math.log10(chart.xRange[0]);
+const xMax = Math.log10(chart.xRange[1]);
+function xLog(hz: number): number {
+  const t = (Math.log10(hz) - xMin) / (xMax - xMin);
+  return X0 + t * PLOT_W;
+}
+// ── 线性 Y 轴映射 ──
+const yMin = chart.yRange[0];
+const yMax = chart.yRange[1];
+function yLin(v: number): number {
+  const t = (v - yMin) / (yMax - yMin);
+  return Y1 - t * PLOT_H;
+}
+
+// ── 折线 path 生成 ──
+function buildPath(points: AcousticChartPoint[]): string {
+  return points
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${xLog(p.x).toFixed(2)} ${yLin(p.y).toFixed(2)}`)
+    .join(' ');
+}
+
+// ── 格式化刻度标签 ──
+function fmtHz(hz: number): string {
+  return hz >= 1000 ? `${hz / 1000}k` : String(hz);
+}
+function fmtY(v: number): string {
+  if (v === Math.round(v)) return String(Math.round(v));
+  return v.toFixed(1);
+}
+
+// ── 标注点位置 ──
+// 蓝色圆圈必须对齐到优化方案线（非虚线）在该频率点上的真实坐标
+function annotationXY(a: AcousticChartAnnotation): {
+  cx: number;
+  cy: number;
+  labelY: number;
+  freqHz: number;
+} {
+  const optimizedSeries = chart.series.find((s) => !s.dashed) ?? chart.series[0];
+  // 找到配置 frequency 对应的最近数据点
+  const nearest = optimizedSeries.points.reduce((prev, cur) =>
+    Math.abs(cur.x - a.frequency) < Math.abs(prev.x - a.frequency) ? cur : prev,
+  );
+  const cx = xLog(nearest.x);
+  const cy = yLin(nearest.y);                // 圆圈精确落在数据点上
+  const labelY = cy - (a.yOffset ?? 14);     // 标签在数据点上方偏移
+  return { cx, cy, labelY, freqHz: nearest.x };
+}
+---
+
+<div class="acoustic-chart" aria-label={`${chart.title}折线图`}>
+  <div class="acoustic-chart__head">
+    <h3>{chart.title}</h3>
+    <p>{chart.description}</p>
+  </div>
+  <svg
+    class="acoustic-chart__svg"
+    viewBox={`0 0 ${INNER_W} ${INNER_H}`}
+    preserveAspectRatio="xMidYMid meet"
+    role="img"
+    aria-hidden="true"
+  >
+    {/* 网格线 */}
+    {
+      chart.yTicks.map((v) => {
+        const y = yLin(v);
+        return (
+          <line
+            x1={X0} x2={X1} y1={y} y2={y}
+            stroke="#e2ebf0" stroke-width="1"
+          />
+        );
+      })
+    }
+    {
+      chart.xTicksHz.map((hz) => {
+        const x = xLog(hz);
+        return (
+          <line
+            x1={x} x2={x} y1={Y0} y2={Y1}
+            stroke="#e2ebf0" stroke-width="1"
+          />
+        );
+      })
+    }
+
+    {/* Y 轴 */}
+    <line x1={X0} x2={X0} y1={Y0} y2={Y1} stroke="#c0cdd6" stroke-width="1" />
+    {/* X 轴 */}
+    <line x1={X0} x2={X1} y1={Y1} y2={Y1} stroke="#c0cdd6" stroke-width="1" />
+
+    {/* Y 轴刻度标签 */}
+    {
+      chart.yTicks.map((v) => (
+        <g>
+          <text
+            x={X0 - 6} y={yLin(v) + 3}
+            fill="#718998" font-size="9"
+            text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          >
+            {fmtY(v)}
+          </text>
+        </g>
+      ))
+    }
+    {/* X 轴刻度标签 */}
+    {
+      chart.xTicksHz.map((hz) => (
+        <text
+          x={xLog(hz)} y={Y1 + 14}
+          fill="#718998" font-size="9"
+          text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+        >
+          {fmtHz(hz)}
+        </text>
+      ))
+    }
+
+    {/* X 轴单位 */}
+    <text
+      x={X1} y={Y1 + 24}
+      fill="#718998" font-size="9"
+      text-anchor="end"
+    >
+      频率 (Hz)
+    </text>
+    {/* Y 轴单位 */}
+    <text
+      x={X0 - 2} y={Y0 - 6}
+      fill="#718998" font-size="9"
+      text-anchor="start"
+    >
+      {chart.yUnit}
+    </text>
+
+    {/* 折线 */}
+    {
+      chart.series.map((series: AcousticChartSeries) => {
+        const strokeW = series.dashed ? 1.5 : 2;
+        return (
+          <path
+            d={buildPath(series.points)}
+            fill="none"
+            stroke={series.color}
+            stroke-width={strokeW}
+            stroke-dasharray={series.dashed ? '4 3' : undefined}
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        );
+      })
+    }
+
+    {/* 标注 */}
+    {
+      chart.annotations.map((a: AcousticChartAnnotation) => {
+        const { cx, cy, labelY, freqHz } = annotationXY(a);
+        const freqLabel = fmtHz(freqHz);
+        // pill 背景宽度：估算字符数（数字+单位）
+        const pillW = freqLabel.length * 5.5 + 8;
+        return (
+          <g>
+            {/* 向上虚线（数据点 → 上方标签） */}
+            <line
+              x1={cx} x2={cx}
+              y1={cy} y2={labelY + 4}
+              stroke="#2c83bd" stroke-width="1" stroke-dasharray="2 2"
+            />
+            {/* 向下虚线（数据点 → X 轴） */}
+            <line
+              x1={cx} x2={cx}
+              y1={cy} y2={Y1}
+              stroke="#2c83bd" stroke-width="1" stroke-dasharray="2 2"
+            />
+            {/* 数据点圆圈 */}
+            <circle cx={cx} cy={cy} r="3.5" fill="#2c83bd" />
+            <circle cx={cx} cy={cy} r="1.5" fill="#fff" />
+            {/* X 轴交接处小标记 */}
+            <circle cx={cx} cy={Y1} r="2.5" fill="#fff" stroke="#2c83bd" stroke-width="1" />
+            {/* 上方标注文字 */}
+            <text
+              x={cx} y={labelY}
+              fill="#17364a" font-size="8" font-weight="600"
+              text-anchor={a.textAnchor}
+              font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              {a.label}
+            </text>
+            {/* X 轴频率 pill */}
+            <rect
+              x={cx - pillW / 2}
+              y={Y1 + 6}
+              width={pillW}
+              height="12"
+              rx="3" ry="3"
+              fill="#2c83bd"
+            />
+            <text
+              x={cx} y={Y1 + 15}
+              fill="#fff" font-size="7" font-weight="700"
+              text-anchor="middle"
+              font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            >
+              {freqLabel}
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+
+  {/* 图例 */}
+  <ul class="acoustic-chart__legend">
+    {
+      chart.series.map((series) => (
+        <li>
+          <svg width="24" height="8" aria-hidden="true">
+            <line
+              x1="0" x2="24" y1="4" y2="4"
+              stroke={series.color} stroke-width={series.dashed ? 1.5 : 2}
+              stroke-dasharray={series.dashed ? '4 3' : undefined}
+            />
+          </svg>
+          <span>{series.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .acoustic-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid #e2ebf0;
+    border-radius: var(--radius-sm);
+    background: var(--color-light-surface);
+    height: 100%;
+  }
+
+  .acoustic-chart__head h3 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .acoustic-chart__head p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-light-muted);
+    line-height: 1.65;
+  }
+
+  .acoustic-chart__svg {
+    width: 100%;
+    height: auto;
+    flex: 1 1 auto;
+  }
+
+  .acoustic-chart__legend {
+    display: flex;
+    gap: var(--space-5);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .acoustic-chart__legend li {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    font-size: var(--text-xs);
+    color: var(--color-light-muted);
+  }
+</style>

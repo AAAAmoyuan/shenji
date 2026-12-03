@@ -1,0 +1,165 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { ContactHeroConfig } from '@/lib/content';
+
+interface Props {
+  hero: ContactHeroConfig;
+}
+
+const { hero } = Astro.props;
+---
+
+<section
+  class="contact-hero"
+  aria-labelledby="contact-hero-title"
+  style={`--contact-hero-pos:${hero.backgroundPosition.value};`}
+>
+  <div class="contact-hero__media" aria-hidden="true">
+    <div class="contact-hero__image">
+      <ConfigImage
+        asset={hero.backgroundImage}
+        loading="eager"
+        sizes="100vw"
+        tone="dark"
+      />
+    </div>
+  </div>
+  <div class="contact-hero__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="contact-hero__content">
+      <p class="contact-hero__eyebrow">{text(hero.eyebrow)}</p>
+      <h1 class="contact-hero__title" id="contact-hero-title">{text(hero.title)}</h1>
+      <p class="contact-hero__subtitle">{text(hero.subtitle)}</p>
+      <p class="contact-hero__company">{text(hero.companyName)}</p>
+      <span class="contact-hero__line" aria-hidden="true"></span>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .contact-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(24rem, 48vh, 32rem);
+    overflow: hidden;
+    padding-block: calc(var(--header-height) + var(--space-10)) var(--space-12);
+    background: var(--color-bg);
+  }
+
+  .contact-hero__media,
+  .contact-hero__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .contact-hero__media {
+    z-index: 0;
+  }
+
+  .contact-hero__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .contact-hero__media :global(img),
+  .contact-hero__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--contact-hero-pos, 72% 50%);
+  }
+
+  .contact-hero__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .contact-hero__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--container-pad);
+    top: auto;
+    bottom: var(--space-4);
+  }
+
+  .contact-hero__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 44%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--hero-scrim-end) 0%,
+        transparent 42%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .contact-hero__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 46rem;
+    padding-block: var(--space-6) var(--space-10);
+  }
+
+  .contact-hero__eyebrow {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .contact-hero__title {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.02em;
+    line-height: var(--leading-tight);
+  }
+
+  .contact-hero__subtitle {
+    color: var(--color-text);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+  }
+
+  .contact-hero__company {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+  }
+
+  .contact-hero__line {
+    display: block;
+    width: 4.5rem;
+    height: 3px;
+    margin-top: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+  }
+
+  @media (width < 48em) {
+    .contact-hero {
+      align-items: flex-end;
+      min-height: clamp(24rem, 68vh, 32rem);
+    }
+
+    .contact-hero__content {
+      padding-bottom: var(--space-10);
+    }
+
+    .contact-hero__media :global(.config-image__preview) {
+      top: calc(var(--header-height) + var(--space-3));
+      bottom: auto;
+    }
+  }
+</style>

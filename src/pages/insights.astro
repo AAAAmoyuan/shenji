@@ -1,0 +1,104 @@
+---
+import FeaturedTopics from '@/components/insights/FeaturedTopics.astro';
+import InsightsBreadcrumb from '@/components/insights/InsightsBreadcrumb.astro';
+import InsightsCta from '@/components/insights/InsightsCta.astro';
+import InsightsDiscover from '@/components/insights/InsightsDiscover.astro';
+import InsightsHero from '@/components/insights/InsightsHero.astro';
+import LatestNews from '@/components/insights/LatestNews.astro';
+import Nav from '@/components/Nav.astro';
+import GlobalFooter from '@/components/site/GlobalFooter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contentStore } from '@/lib/content';
+import { getAlternates } from '@/lib/i18n';
+
+const page = await contentStore.getPage('insights');
+const config = await contentStore.getInsightsPage();
+const alternates = getAlternates(page, Astro.site);
+
+const pageTitle = page.title.value;
+const description = page.description.value;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  alternates={alternates}
+  footerMode="flush"
+>
+  <Nav slot="header" />
+
+  <div class="insights-page">
+    <InsightsHero hero={config.hero} />
+    <InsightsBreadcrumb items={config.breadcrumb} />
+    <InsightsDiscover featured={config.featured} />
+    <LatestNews latest={config.latest} categories={config.categories} />
+    <FeaturedTopics topics={config.topics} />
+    <InsightsCta cta={config.cta} />
+  </div>
+
+  <GlobalFooter footer={config.footer} slot="footer" />
+</BaseLayout>
+
+<style>
+  .insights-page {
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+</style>
+
+<script>
+  function initInsightsFilters() {
+    const root = document.querySelector<HTMLElement>('.insights-page');
+    if (!root || root.dataset.filterReady === 'true') return;
+
+    const buttons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-news-filter]'),
+    );
+    const cards = Array.from(
+      root.querySelectorAll<HTMLElement>('[data-news-card]'),
+    );
+    const status = root.querySelector<HTMLElement>('[data-news-status]');
+    const empty = root.querySelector<HTMLElement>('[data-news-empty]');
+
+    if (buttons.length === 0 || cards.length === 0) return;
+    root.dataset.filterReady = 'true';
+
+    const apply = (key: string) => {
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const show = key === 'all' || card.dataset.category === key;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      buttons.forEach((button) => {
+        const active = button.dataset.newsFilter === key;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('is-active', active);
+      });
+
+      if (status) {
+        status.textContent = `显示 ${visible} 条资讯`;
+      }
+      if (empty) {
+        empty.hidden = visible > 0;
+      }
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        apply(button.dataset.newsFilter || 'all');
+      });
+    });
+
+    const initial =
+      buttons.find(
+        (button) => button.getAttribute('aria-pressed') === 'true',
+      )?.dataset.newsFilter ?? 'all';
+    apply(initial);
+  }
+
+  document.addEventListener('astro:page-load', initInsightsFilters);
+  initInsightsFilters();
+</script>

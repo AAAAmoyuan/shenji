@@ -1,0 +1,52 @@
+---
+import { text } from '@/components/config/helpers';
+import type { SeriesPageLink } from '@/lib/content';
+
+interface Props {
+  link: SeriesPageLink;
+  class?: string;
+}
+
+const { link, class: className } = Astro.props;
+const isLink = link.behavior === 'link' && link.href;
+---
+
+{
+  isLink ? (
+    <a class:list={['about-action', className]} href={link.href}>
+      <span>{link.label?.status === 'ready' ? text(link.label) : '查看详情'}</span>
+      <span class="about-action__arrow" aria-hidden="true">→</span>
+    </a>
+  ) : null
+}
+
+<style>
+  .about-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-sm);
+    background: var(--color-light-text);
+    color: var(--color-light-on-accent);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+  }
+
+  a.about-action:hover {
+    background: var(--color-light-accent);
+    color: var(--color-light-on-accent);
+  }
+
+  .about-action--pending {
+    cursor: not-allowed;
+  }
+
+  .about-action__arrow {
+    font-size: var(--text-base);
+    line-height: 1;
+  }
+</style>

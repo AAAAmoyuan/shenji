@@ -1,0 +1,176 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import PendingTag from '@/components/config/PendingTag.astro';
+import Container from '@/components/Container.astro';
+import type { AboutTeamConfig } from '@/lib/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  team: AboutTeamConfig;
+}
+
+const { team } = Astro.props;
+---
+
+<section id="about-team" class="about-team" aria-labelledby="about-team-title">
+  <Container>
+    <SectionHeading
+      number={team.number}
+      title={team.title}
+      english={team.english}
+      headingId="about-team-title"
+    />
+
+    <ul class="about-team__grid">
+      {
+        team.members.map((member, index) => (
+          <li class="about-team__card">
+            <div class="about-team__portrait">
+              <ConfigImage
+                asset={member.image}
+                sizes="(min-width: 64em) 22vw, (min-width: 48em) 45vw, 100vw"
+                compact
+              />
+            </div>
+
+            <div class="about-team__body">
+              <div class="about-team__identity">
+                <div class="about-team__name">
+                  {member.name.status === 'ready' ? (
+                    <h3>{text(member.name)}</h3>
+                  ) : (
+                    <PendingTag note={member.name.key} label={`成员 ${index + 1} 姓名待确认`} />
+                  )}
+                  {member.role.status === 'ready' ? (
+                    <p class="about-team__role">{text(member.role)}</p>
+                  ) : (
+                    <PendingTag note={member.role.key} label="职位待确认" />
+                  )}
+                </div>
+                <span class="about-team__arrow" aria-hidden="true">→</span>
+              </div>
+
+              {member.bio.status === 'ready' ? (
+                <p class="about-team__bio">{text(member.bio)}</p>
+              ) : (
+                <PendingTag note={member.bio.key} label="简介待确认" />
+              )}
+            </div>
+
+            {member.link.behavior === 'link' && member.link.href && (
+              <a
+                class="about-team__link"
+                href={member.link.href}
+                aria-label={`查看团队成员 ${index + 1} 详情`}
+              >
+                <span />
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .about-team {
+    padding-block: var(--section-space);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .about-team__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin: var(--space-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-team__card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-md);
+    background: var(--color-light-surface);
+  }
+
+  .about-team__portrait {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-light-border);
+  }
+
+  .about-team__portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-team__body {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+  }
+
+  .about-team__identity {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .about-team__name {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .about-team__name h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .about-team__role {
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+  }
+
+  .about-team__arrow {
+    flex: 0 0 auto;
+    color: var(--color-light-accent);
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+
+  .about-team__bio {
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .about-team__link {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  @media (--bp-md) {
+    .about-team__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--bp-lg) {
+    .about-team__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

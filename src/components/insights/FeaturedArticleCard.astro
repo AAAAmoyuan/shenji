@@ -1,0 +1,176 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import ConfigLink from '@/components/config/ConfigLink.astro';
+import { text } from '@/components/config/helpers';
+import type { InsightsArticle } from '@/lib/content';
+
+interface Props {
+  article: InsightsArticle;
+}
+
+const { article } = Astro.props;
+const linkLabel = article.link.label ? text(article.link.label) : '阅读详情';
+---
+
+<article class="featured-card">
+  <div class="featured-card__media">
+    <ConfigImage
+      asset={article.image}
+      sizes="(min-width: 64em) 30vw, (min-width: 48em) 50vw, 100vw"
+      tone="light"
+      placeholderLabel="精选资讯图片待确认"
+    />
+  </div>
+
+  <div class="featured-card__body">
+    <p class="featured-card__category">{text(article.category)}</p>
+    <h3 class="featured-card__title">{text(article.title)}</h3>
+    <p class="featured-card__summary">
+      {article.summary.map((line) => <span>{text(line)}</span>)}
+    </p>
+
+    <div class="featured-card__footer">
+      <time class="featured-card__date">{text(article.date)}</time>
+      <ConfigLink link={article.link} tone="light">
+        <span>{linkLabel}</span>
+        <span aria-hidden="true">→</span>
+      </ConfigLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .featured-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+    box-shadow: 0 0.75rem 2rem rgb(28 61 82 / 6%);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .featured-card:hover {
+    transform: translateY(-0.25rem);
+    border-color: var(--color-light-accent);
+    box-shadow: 0 1.25rem 2.5rem rgb(28 61 82 / 12%);
+  }
+
+  .featured-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-light-border);
+  }
+
+  .featured-card__media :global(img) {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .featured-card:hover .featured-card__media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .featured-card__body {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-5);
+  }
+
+  .featured-card__marks {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+
+  .featured-card__marks span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-light-accent);
+  }
+
+  .featured-card__category {
+    justify-self: start;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-accent-strong);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-normal);
+  }
+
+  .featured-card__title {
+    max-width: 30rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: var(--leading-snug);
+    text-wrap: pretty;
+  }
+
+  .featured-card__summary {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 34rem;
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .featured-card__summary span {
+    display: block;
+  }
+
+  .featured-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .featured-card__date {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  @media (--bp-md) {
+    .featured-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 1fr;
+    }
+
+    .featured-card__media {
+      aspect-ratio: auto;
+      min-height: 20rem;
+      height: 100%;
+    }
+
+    .featured-card__body {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-card,
+    .featured-card__media :global(img) {
+      transition: none;
+    }
+  }
+</style>

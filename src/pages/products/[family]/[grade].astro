@@ -1,0 +1,29 @@
+---
+import Nav from '@/components/Nav.astro';
+import GlobalFooter from '@/components/site/GlobalFooter.astro';
+import ProductDetailPage from '@/components/product-detail/ProductDetailPage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProductDetailConfig } from '@/content/product-details';
+import { siteFooterConfig } from '@/content/site-footer';
+import { productDetailRoutes, type ProductDetailRoute } from '@/lib/routes';
+
+export function getStaticPaths() {
+  return productDetailRoutes.map((detail) => ({
+    params: { family: detail.family, grade: detail.grade },
+    props: { detail },
+  }));
+}
+
+interface Props {
+  detail: ProductDetailRoute;
+}
+
+const { detail } = Astro.props;
+const product = getProductDetailConfig(detail.grade);
+---
+
+<BaseLayout title={detail.title} description={detail.description} footerMode="flush">
+  <Nav slot="header" />
+  <ProductDetailPage product={product} />
+  <GlobalFooter footer={siteFooterConfig} slot="footer" />
+</BaseLayout>

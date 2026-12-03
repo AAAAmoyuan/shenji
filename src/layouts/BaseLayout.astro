@@ -1,0 +1,185 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+import Placeholder from '@/components/Placeholder.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  alternates?: { hreflang: string; href: string }[];
+  footerMode?: 'default' | 'flush';
+}
+
+const {
+  title,
+  description,
+  ogType = 'website',
+  noindex = false,
+  alternates = [],
+  footerMode = 'default',
+} = Astro.props;
+
+if (!description && import.meta.env.DEV) {
+  console.warn(`[seo] Missing description for ${Astro.url.pathname}`);
+}
+
+const site = Astro.site ?? new URL('http://localhost:4321');
+const rawPath = Astro.url.pathname;
+const canonicalPath =
+  rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonical = new URL(canonicalPath, site).toString();
+const fullTitle = `${title} | shengji`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.dataset.js = 'true';
+    </script>
+    <link rel="icon" href="data:," />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="shengji" />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    {
+      alternates.map((alternate) => (
+        <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+      ))
+    }
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" transition:persist>
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="/" aria-label="返回首页">
+          <Placeholder kind="logo" keyName="brand.logo" width={96} height={32} />
+        </a>
+        <slot name="header" />
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" transition:name="site-main" transition:animate="fade">
+      <slot />
+    </main>
+
+    <footer
+      class:list={['site-footer', { 'site-footer--flush': footerMode === 'flush' }]}
+    >
+      {!Astro.slots.has('footer') && (
+        <div class="site-footer__legal">
+          <span class="site-footer__placeholder" data-placeholder-key="legal.entity">
+            法人主体待补充
+          </span>
+        </div>
+      )}
+      <slot name="footer" />
+    </footer>
+
+    <script>
+      let isFirstLoad = true;
+
+      document.addEventListener('astro:page-load', () => {
+        document.documentElement.dataset.js = 'true';
+        if (isFirstLoad) {
+          isFirstLoad = false;
+          return;
+        }
+        const main = document.getElementById('main');
+        if (!main) return;
+        const heading = main.querySelector('h1');
+        const target = heading ?? main;
+        if (!target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+        }
+        target.focus({ preventScroll: true });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-header);
+    min-height: var(--header-height);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+    box-shadow: 0 0.25rem 1rem var(--shadow-color);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header {
+      background: var(--color-header-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: var(--container-max);
+    min-height: var(--header-height);
+    margin-inline: auto;
+    padding: 0 var(--container-pad);
+  }
+
+  .site-header__logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  main {
+    min-height: 60vh;
+    scroll-margin-top: var(--header-height);
+  }
+
+  .site-footer {
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+  }
+
+  .site-footer--flush {
+    margin-top: 0;
+    border-top: 0;
+    padding-block: 0;
+  }
+
+  .site-footer__legal {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__placeholder {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border: 1px dashed var(--color-placeholder-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    color: var(--color-placeholder-text);
+  }
+</style>

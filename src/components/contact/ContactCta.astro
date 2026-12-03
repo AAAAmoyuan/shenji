@@ -1,0 +1,180 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { ContactCtaConfig } from '@/lib/content';
+
+interface Props {
+  cta: ContactCtaConfig;
+}
+
+const { cta } = Astro.props;
+---
+
+<section class="contact-cta" aria-labelledby="contact-cta-title">
+  <Container>
+    <div class="contact-cta__card">
+      <div class="contact-cta__media" aria-hidden="true">
+        <ConfigImage
+          asset={cta.backgroundImage}
+          loading="lazy"
+          sizes="(min-width: 64em) 72rem, 100vw"
+          tone="dark"
+        />
+      </div>
+      <div class="contact-cta__scrim" aria-hidden="true"></div>
+
+      <div class="contact-cta__content">
+        <h2 class="contact-cta__title" id="contact-cta-title">{text(cta.title)}</h2>
+        <p class="contact-cta__description">{text(cta.description)}</p>
+        <button
+          type="button"
+          class="contact-cta__button"
+          data-contact-scroll
+          data-target={cta.targetId}
+          title={cta.note.note}
+        >
+          <span>{text(cta.buttonLabel)}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .contact-cta {
+    padding-block: 0 var(--section-space);
+    background: var(--color-light-surface);
+  }
+
+  .contact-cta__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(15rem, 28vw, 20rem);
+    overflow: hidden;
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 82% 38%, var(--color-hero-glow), transparent 55%),
+      linear-gradient(140deg, #0a1626, #0b0d10);
+    color: var(--color-text);
+  }
+
+  .contact-cta__media,
+  .contact-cta__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .contact-cta__media {
+    z-index: 0;
+    opacity: 0.8;
+  }
+
+  .contact-cta__media :global(img),
+  .contact-cta__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 50%;
+  }
+
+  .contact-cta__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .contact-cta__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--space-4);
+    top: auto;
+    bottom: var(--space-4);
+  }
+
+  .contact-cta__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(7 12 20 / 96%) 0%,
+        rgb(7 12 20 / 82%) 42%,
+        rgb(7 12 20 / 24%) 76%,
+        rgb(7 12 20 / 10%) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgb(7 12 20 / 20%) 0%,
+        transparent 48%,
+        rgb(7 12 20 / 55%) 100%
+      );
+  }
+
+  .contact-cta__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 34rem;
+  }
+
+  .contact-cta__title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: var(--leading-tight);
+  }
+
+  .contact-cta__description {
+    max-width: 30rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .contact-cta__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    justify-self: start;
+    min-height: 2.75rem;
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .contact-cta__button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  @media (width < 48em) {
+    .contact-cta__card {
+      align-items: flex-end;
+      min-height: 18rem;
+      padding: var(--space-6) var(--space-5);
+    }
+
+    .contact-cta__scrim {
+      background:
+        linear-gradient(
+          180deg,
+          rgb(7 12 20 / 18%) 0%,
+          rgb(7 12 20 / 72%) 52%,
+          rgb(7 12 20 / 96%) 100%
+        );
+    }
+
+    .contact-cta__media :global(.config-image__preview) {
+      top: var(--space-3);
+      bottom: auto;
+    }
+  }
+</style>

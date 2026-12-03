@@ -1,0 +1,280 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import PendingTag from '@/components/config/PendingTag.astro';
+import Container from '@/components/Container.astro';
+import type { SolutionsEngineeringConfig } from '@/lib/content';
+import IconSlot from './IconSlot.astro';
+
+interface Props {
+  engineering: SolutionsEngineeringConfig;
+}
+
+const { engineering } = Astro.props;
+const contactLabel = engineering.contactLink.label
+  ? text(engineering.contactLink.label)
+  : '联系我们';
+---
+
+<section
+  id="solutions-engineering"
+  class="sol-engineering"
+  aria-labelledby="solutions-engineering-title"
+>
+  <div class="sol-engineering__media" aria-hidden="true">
+    <div class="sol-engineering__image">
+      <ConfigImage
+        asset={engineering.backgroundImage}
+        loading="eager"
+        sizes="100vw"
+        tone="dark"
+      />
+    </div>
+  </div>
+  <div class="sol-engineering__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="sol-engineering__layout">
+      <header class="sol-engineering__head">
+        <p class="sol-engineering__eyebrow">{text(engineering.eyebrow)}</p>
+        <h2 id="solutions-engineering-title" class="sol-engineering__title">
+          {text(engineering.title)}
+        </h2>
+        <p class="sol-engineering__description">
+          {
+            engineering.description.map((line) => (
+              <span>{text(line)}</span>
+            ))
+          }
+        </p>
+
+        {
+          engineering.contactLink.behavior === 'link' && engineering.contactLink.href ? (
+            <a
+              class="support-button"
+              href={engineering.contactLink.href}
+            >
+              <span>{contactLabel}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <span
+              class="support-button support-button--disabled"
+              aria-disabled="true"
+              title={engineering.contactLink.note}
+            >
+              <span>{contactLabel}</span>
+              <span aria-hidden="true">→</span>
+              <PendingTag tone="dark" note={engineering.contactLink.note} />
+            </span>
+          )
+        }
+      </header>
+
+      <div class="sol-engineering__flow">
+        {
+          engineering.steps.flatMap((step, index) => {
+            const item = (
+              <article class="engineering-step">
+                <IconSlot
+                  icon={step.icon}
+                  tone="dark"
+                  label={text(step.title)}
+                />
+                <h3>{text(step.title)}</h3>
+                <p>{text(step.description)}</p>
+              </article>
+            );
+            return index < engineering.steps.length - 1
+              ? [item, <span class="engineering-arrow" aria-hidden="true">→</span>]
+              : [item];
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .sol-engineering {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section-space);
+    background:
+      linear-gradient(160deg, var(--color-solution-bg), var(--color-bg));
+    color: var(--color-text);
+  }
+
+  .sol-engineering__media,
+  .sol-engineering__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sol-engineering__media {
+    z-index: 0;
+  }
+
+  .sol-engineering__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .sol-engineering__media :global(img),
+  .sol-engineering__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 50%;
+  }
+
+  .sol-engineering__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sol-engineering__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--container-pad);
+    top: auto;
+    bottom: var(--space-4);
+  }
+
+  .sol-engineering__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 58%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .sol-engineering__layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .sol-engineering__head {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    max-width: 32rem;
+  }
+
+  .sol-engineering__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sol-engineering__title {
+    font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  }
+
+  .sol-engineering__description {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .support-button {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    justify-self: start;
+    min-height: 2.75rem;
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  a.support-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-accent);
+  }
+
+  .support-button--disabled {
+    cursor: not-allowed;
+  }
+
+  .sol-engineering__flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .engineering-step {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .engineering-step h3 {
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+
+  .engineering-step p {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+  }
+
+  .engineering-arrow {
+    display: none;
+    align-self: start;
+    color: var(--color-accent);
+    font-size: var(--text-xl);
+    line-height: 1;
+  }
+
+  @media (--bp-md) {
+    .sol-engineering__flow {
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: start;
+    }
+
+    .engineering-arrow {
+      display: block;
+      margin-top: 1.25rem;
+    }
+  }
+
+  @media (--bp-lg) {
+    .sol-engineering__layout {
+      grid-template-columns: minmax(18rem, 0.95fr) minmax(0, 2.05fr);
+      gap: var(--space-10);
+    }
+  }
+
+  @media (width < 48em) {
+    .engineering-arrow {
+      display: block;
+      justify-self: center;
+      transform: rotate(90deg);
+    }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import { text } from '@/components/config/helpers';
+import type { ContentEntry } from '@/lib/content';
+
+interface Props {
+  number: ContentEntry;
+  title: ContentEntry;
+  english: ContentEntry;
+  headingId?: string;
+  tone?: 'light' | 'dark';
+}
+
+const { number, title, english, headingId, tone = 'light' } = Astro.props;
+---
+
+<header class:list={['contact-heading', `contact-heading--${tone}`]}>
+  <span class="contact-heading__number" aria-hidden="true">{text(number)}</span>
+  <div class="contact-heading__body">
+    <h2 class="contact-heading__title" id={headingId}>{text(title)}</h2>
+    <p class="contact-heading__english">{text(english)}</p>
+  </div>
+</header>
+
+<style>
+  .contact-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .contact-heading--light {
+    color: var(--color-light-text);
+  }
+
+  .contact-heading--dark {
+    color: var(--color-text);
+  }
+
+  .contact-heading__number {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--color-light-accent);
+  }
+
+  .contact-heading--dark .contact-heading__number {
+    color: var(--color-accent);
+  }
+
+  .contact-heading__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .contact-heading__title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.01em;
+  }
+
+  .contact-heading__english {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-light-muted);
+  }
+
+  .contact-heading--dark .contact-heading__english {
+    color: var(--color-text-muted);
+  }
+</style>

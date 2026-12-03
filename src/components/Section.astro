@@ -1,0 +1,70 @@
+---
+import Container from '@/components/Container.astro';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  spacing?: 'default' | 'compact' | 'none';
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  spacing = 'default',
+  class: className,
+} = Astro.props;
+---
+
+<section id={id} class:list={['section', `section--${spacing}`, className]}>
+  <Container>
+    {
+      (eyebrow || title) && (
+        <header class="section__header">
+          {eyebrow && <p class="section__eyebrow">{eyebrow}</p>}
+          {title && <h2 class="section__title">{title}</h2>}
+        </header>
+      )
+    }
+    <slot />
+  </Container>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--section-space);
+  }
+
+  .section--compact {
+    padding-block: var(--space-8);
+  }
+
+  .section--none {
+    padding-block: 0;
+  }
+
+  .section__header {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .section__eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .section__title {
+    font-size: var(--text-2xl);
+  }
+
+  @media (--bp-md) {
+    .section__title {
+      font-size: var(--text-3xl);
+    }
+  }
+</style>

@@ -1,0 +1,163 @@
+---
+import Nav from '@/components/Nav.astro';
+import GlobalFooter from '@/components/site/GlobalFooter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contentStore } from '@/lib/content';
+import { getInsightsContent, getAllInsightsSlugs } from '@/content/insights-articles';
+
+export const getStaticPaths = () =>
+  getAllInsightsSlugs().map((slug) => ({ params: { slug } }));
+
+const slug = Astro.params.slug!;
+const article = getInsightsContent(slug);
+
+if (!article) {
+  return Astro.redirect('/404');
+}
+
+const insightsConfig = await contentStore.getInsightsPage();
+const pageTitle = `${article.title} — 声玑科技`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={article.excerpt}
+  alternates={[]}
+  footerMode="flush"
+>
+  <Nav slot="header" />
+
+  <article class="insight-detail">
+    <header class="insight-detail__header">
+      <div class="insight-detail__container">
+        <nav class="insight-detail__breadcrumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href={article.index}>新闻与洞察</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{article.title}</span>
+        </nav>
+
+        <div class="insight-detail__meta">
+          <span class="insight-detail__category">{article.category}</span>
+          {article.date && <time class="insight-detail__date">{article.date}</time>}
+        </div>
+
+        <h1 class="insight-detail__title">{article.title}</h1>
+        <p class="insight-detail__excerpt">{article.excerpt}</p>
+      </div>
+    </header>
+
+    <div class="insight-detail__body">
+      <div class="insight-detail__container">
+        {article.body.map((para) => (
+          <p class="insight-detail__para">{para}</p>
+        ))}
+
+        <a class="insight-detail__back" href={article.index}>
+          ← 返回新闻与洞察
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <GlobalFooter footer={insightsConfig.footer} slot="footer" />
+</BaseLayout>
+
+<style>
+  .insight-detail {
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .insight-detail__container {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: var(--space-5);
+  }
+
+  .insight-detail__header {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+    background: linear-gradient(180deg, var(--color-light-surface) 0%, var(--color-light-bg) 100%);
+    border-bottom: 1px solid var(--color-light-border);
+  }
+
+  .insight-detail__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+  }
+
+  .insight-detail__breadcrumb a {
+    color: var(--color-light-muted);
+    text-decoration: none;
+  }
+
+  .insight-detail__breadcrumb a:hover {
+    color: var(--color-light-accent);
+  }
+
+  .insight-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .insight-detail__category {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-accent-strong);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+  }
+
+  .insight-detail__date {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .insight-detail__title {
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-bold);
+    margin: 0 0 var(--space-4);
+  }
+
+  .insight-detail__excerpt {
+    color: var(--color-light-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+
+  .insight-detail__body {
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .insight-detail__para {
+    margin: 0 0 var(--space-5);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-light-text);
+  }
+
+  .insight-detail__back {
+    display: inline-block;
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-light-border);
+    color: var(--color-light-accent);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .insight-detail__back:hover {
+    color: var(--color-light-accent-strong);
+  }
+</style>

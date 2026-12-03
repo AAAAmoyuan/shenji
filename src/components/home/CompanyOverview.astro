@@ -1,0 +1,196 @@
+---
+import AssetImage from '@/components/AssetImage.astro';
+import Container from '@/components/Container.astro';
+import Value from '@/components/Value.astro';
+import type { PageContent } from '@/lib/content';
+import { entryOf, textOf } from './entries';
+import SectionIntro from './SectionIntro.astro';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+const backgroundNote = entryOf(page, 'home.about.backgroundNote');
+
+const highlights = Array.from({ length: 3 }, (_, index) => {
+  const number = index + 1;
+  return {
+    number: String(number).padStart(2, '0'),
+    value: entryOf(page, `home.about.highlight.${number}.value`),
+    label: entryOf(page, `home.about.highlight.${number}.label`),
+  };
+});
+---
+
+<section class="about-overview">
+  <div class="about-overview__bg" aria-hidden="true">
+    <AssetImage assetKey="home.about.background" loading="lazy" sizes="100vw" />
+  </div>
+  <div class="about-overview__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="about-overview__grid">
+      <SectionIntro
+        eyebrow={textOf(page, 'home.about.eyebrow')}
+        title={textOf(page, 'home.about.heading')}
+        description={textOf(page, 'home.about.body')}
+        ctaLabel={textOf(page, 'home.about.cta')}
+        ctaHref="/about/"
+      />
+
+      <div class="about-overview__highlights">
+        <h3 class="about-overview__highlights-title">核心优势</h3>
+        <ul>
+          {
+            highlights.map((highlight) => (
+              <li>
+                <span class="about-overview__number">{highlight.number}</span>
+                <div>
+                  <p class="about-overview__value"><Value entry={highlight.value} /></p>
+                  <p class="about-overview__label"><Value entry={highlight.label} /></p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="about-overview__note"><Value entry={backgroundNote} /></p>
+  </Container>
+</section>
+
+<style>
+  .about-overview {
+    position: relative;
+    overflow: hidden;
+    min-height: 27rem;
+    padding-block: clamp(4rem, 8vw, 7rem);
+    background: var(--color-solution-bg);
+  }
+
+  .about-overview__bg,
+  .about-overview__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .about-overview__bg {
+    z-index: 0;
+  }
+
+  .about-overview__bg :global(.responsive-image),
+  .about-overview__bg :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-overview__bg :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .about-overview__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 58%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--hero-scrim-end) 0%,
+        transparent 40%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .about-overview__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .about-overview__highlights {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-header-bg);
+  }
+
+  .about-overview__highlights-title {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .about-overview__highlights ul {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-overview__highlights li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .about-overview__number {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .about-overview__value {
+    color: var(--color-text);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+  }
+
+  .about-overview__label {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .about-overview__note {
+    position: relative;
+    z-index: 2;
+    margin-top: var(--space-8);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (width < 48em) {
+    .about-overview__scrim {
+      background:
+        linear-gradient(
+          180deg,
+          var(--hero-scrim-start) 0%,
+          var(--hero-scrim-mid) 55%,
+          var(--hero-scrim-bottom) 100%
+        );
+    }
+  }
+
+  @media (--bp-lg) {
+    .about-overview__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+    }
+  }
+</style>

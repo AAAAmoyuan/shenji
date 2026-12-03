@@ -1,0 +1,160 @@
+---
+import ConfigLink from '@/components/config/ConfigLink.astro';
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type {
+  InsightsCategoriesConfig,
+  InsightsLatestConfig,
+} from '@/lib/content';
+import ArticleCard from './ArticleCard.astro';
+import CategoryFilter from './CategoryFilter.astro';
+
+interface Props {
+  latest: InsightsLatestConfig;
+  categories: InsightsCategoriesConfig;
+}
+
+const { latest, categories } = Astro.props;
+const moreLabel = latest.moreLink.label
+  ? text(latest.moreLink.label)
+  : '查看更多资讯';
+---
+
+<section id="insights-latest" class="insights-latest" aria-labelledby="insights-latest-title">
+  <Container>
+    <div class="insights-latest__layout">
+      <aside class="insights-latest__aside">
+        <CategoryFilter categories={categories} />
+      </aside>
+
+      <div class="insights-latest__main">
+        <div class="insights-latest__head">
+          <div class="insights-latest__heading">
+            <h2 id="insights-latest-title" class="insights-latest__title">
+              {text(latest.title)}
+            </h2>
+            <p class="insights-latest__english">{text(latest.english)}</p>
+          </div>
+
+          <ConfigLink link={latest.moreLink} tone="light">
+            <span>{moreLabel}</span>
+            <span aria-hidden="true">→</span>
+          </ConfigLink>
+        </div>
+
+        <p class="visually-hidden" data-news-status aria-live="polite">
+          显示 {latest.items.length} 条资讯
+        </p>
+        <p class="insights-latest__empty" data-news-empty hidden>
+          {text(latest.empty)}
+        </p>
+
+        <ul class="insights-latest__grid" id="insights-latest-list">
+          {
+            latest.items.map((article) => (
+              <li data-news-card data-category={article.categoryKey}>
+                <ArticleCard article={article} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .insights-latest {
+    padding-block: var(--section-space);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+    border-top: 1px solid var(--color-light-border);
+  }
+
+  .insights-latest__layout {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .insights-latest__aside {
+    min-width: 0;
+  }
+
+  .insights-latest__main {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .insights-latest__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-1);
+  }
+
+  .insights-latest__heading {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .insights-latest__title {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  }
+
+  .insights-latest__english {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .insights-latest__empty {
+    padding: var(--space-6);
+    border: 1px dashed var(--color-light-border);
+    border-radius: var(--radius-md);
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .insights-latest__empty[hidden] {
+    display: none;
+  }
+
+  .insights-latest__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .insights-latest__grid > li[hidden] {
+    display: none;
+  }
+
+  @media (--bp-md) {
+    .insights-latest__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* 分类栏移到本区左侧后，卡片区变窄：桌面保持两列，避免四列把卡片挤成细条。 */
+  @media (--bp-lg) {
+    .insights-latest__layout {
+      grid-template-columns: minmax(12rem, 0.44fr) minmax(0, 2fr);
+      gap: var(--space-10);
+    }
+
+    .insights-latest__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

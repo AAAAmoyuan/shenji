@@ -1,0 +1,470 @@
+---
+import Container from '@/components/Container.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import type { GlobalFooterConfig } from '@/lib/content';
+import PendingTag from '../config/PendingTag.astro';
+import { text } from '../config/helpers';
+
+interface Props {
+  footer: GlobalFooterConfig;
+}
+
+const { footer } = Astro.props;
+const { utilities } = footer;
+
+const normalizePath = (path: string) =>
+  path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
+const currentPath = normalizePath(Astro.url.pathname);
+// 栏目页（如 /products/）在其子页面（如产品详情页）上也保持高亮。
+const isActive = (href: string) => {
+  const normalized = normalizePath(href);
+  return normalized === currentPath || currentPath.startsWith(normalized);
+};
+---
+
+<div class="series-footer global-footer">
+  <div class="series-footer__bg" aria-hidden="true">
+    <Placeholder
+      kind="image"
+      keyName="site.footer.background"
+      label="Footer 背景图待确认"
+    />
+  </div>
+  <div class="series-footer__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="series-footer__inner">
+      <div class="series-footer__top">
+        <div class="series-footer__brand">
+          <a
+            class="series-footer__brand-link"
+            href="/"
+            aria-label="返回首页"
+          >
+            <span class="series-footer__logo">
+              <Placeholder kind="logo" keyName="brand.logo" width={120} height={40} />
+            </span>
+            <span class="series-footer__brand-text">
+              <span class="series-footer__brand-name">{text(footer.brand.name)}</span>
+              <span class="series-footer__brand-en">{text(footer.brand.nameEn)}</span>
+            </span>
+          </a>
+          {footer.tagline && (
+            <p class="series-footer__tagline">{text(footer.tagline)}</p>
+          )}
+          <PendingTag tone="dark" note={footer.brand.logoNote.note} />
+        </div>
+
+        <nav class="series-footer__nav" aria-label="页脚导航">
+          <ul>
+            {
+              footer.nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={{ 'is-active': isActive(item.href) }}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                  >
+                    {text(item.label)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="series-footer__utilities">
+          <button
+            type="button"
+            class="series-footer__icon"
+            disabled
+            aria-label="搜索（待确认）"
+            title={utilities.search.note}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <span
+            class="series-footer__lang"
+            aria-disabled="true"
+            title={utilities.languageSwitchNote.note}
+          >
+            {text(utilities.languageCn)}
+          </span>
+          <span class="series-footer__sep" aria-hidden="true">/</span>
+          <span
+            class="series-footer__lang"
+            aria-disabled="true"
+            title={utilities.languageSwitchNote.note}
+          >
+            {text(utilities.languageEn)}
+          </span>
+        </div>
+      </div>
+
+      <div class="series-footer__bottom series-footer__bottom--extended">
+        <p class="series-footer__copyright">{text(footer.copyright)}</p>
+
+        <div class="series-footer__bottom-right">
+          {
+            footer.policyLinks && footer.policyLinks.length > 0 && (
+              <nav class="series-footer__policies" aria-label="政策链接">
+                <ul>
+                  {footer.policyLinks.map((item) => (
+                    <li>
+                      <a href={item.href}>{text(item.label)}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )
+          }
+
+          {
+            footer.socialLinks && footer.socialLinks.length > 0 && (
+              <div
+                class="series-footer__social"
+                role="group"
+                aria-label="辅助图标"
+              >
+                {footer.socialLinks.map((item) => (
+                  <button
+                    type="button"
+                    class="series-footer__social-icon"
+                    disabled
+                    aria-label={`${text(item.label)}（待确认）`}
+                    title={item.link.note}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    >
+                      <circle cx="12" cy="12" r="8.5" />
+                      <circle cx="8.5" cy="12" r="1" fill="currentColor" />
+                      <circle cx="12" cy="12" r="1" fill="currentColor" />
+                      <circle cx="15.5" cy="12" r="1" fill="currentColor" />
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </Container>
+</div>
+
+<style>
+  .series-footer {
+    position: relative;
+    overflow: hidden;
+    min-height: 22rem;
+    padding-block: var(--section-space);
+    background:
+      radial-gradient(circle at 78% 28%, var(--color-hero-glow), transparent 58%),
+      linear-gradient(160deg, var(--color-solution-bg), var(--color-bg));
+    color: var(--color-text);
+  }
+
+  .series-footer__bg,
+  .series-footer__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .series-footer__bg {
+    z-index: 0;
+    opacity: 0.28;
+  }
+
+  .series-footer__bg :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .series-footer__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 58%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .series-footer__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-10);
+  }
+
+  .series-footer__top {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .series-footer__brand {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+
+  .series-footer__brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    color: var(--color-text);
+  }
+
+  .series-footer__brand-link:hover {
+    color: var(--color-text);
+  }
+
+  .series-footer__logo {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .series-footer__brand-text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .series-footer__brand-name {
+    display: block;
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+  }
+
+  .series-footer__brand-en {
+    display: block;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .series-footer__tagline {
+    max-width: 20rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .series-footer__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .series-footer__nav li {
+    display: flex;
+    align-items: center;
+  }
+
+  .series-footer__nav li + li {
+    margin-left: var(--space-2);
+    padding-left: var(--space-2);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .series-footer__nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .series-footer__nav a:hover,
+  .series-footer__nav a.is-active {
+    color: var(--color-text);
+  }
+
+  .series-footer__nav a.is-active::after {
+    content: "";
+    position: absolute;
+    right: var(--space-1);
+    bottom: 0.3rem;
+    left: var(--space-1);
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+  }
+
+  .series-footer__utilities {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .series-footer__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .series-footer__icon:disabled {
+    opacity: 1;
+  }
+
+  .series-footer__lang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    cursor: not-allowed;
+  }
+
+  .series-footer__sep {
+    color: var(--color-border);
+  }
+
+  .series-footer__bottom {
+    display: grid;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .series-footer__bottom--extended {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .series-footer__bottom-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .series-footer__copyright {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+  }
+
+  .series-footer__policies ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .series-footer__policies a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .series-footer__policies a:hover {
+    color: var(--color-text);
+  }
+
+  .series-footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .series-footer__social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .series-footer__social-icon:disabled {
+    opacity: 1;
+  }
+
+  @media (width < 48em) {
+    .series-footer__nav li + li {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .series-footer__nav ul {
+      gap: var(--space-1) var(--space-3);
+    }
+  }
+
+  @media (--bp-md) {
+    .series-footer__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .series-footer__bottom-right {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (--bp-md) {
+    .series-footer__top {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+      align-items: center;
+    }
+
+    .series-footer__utilities {
+      justify-self: end;
+    }
+  }
+</style>

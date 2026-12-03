@@ -1,0 +1,83 @@
+---
+import type { ContentEntry } from '@/lib/content';
+
+interface Props {
+  entries: ContentEntry[] | ContentEntry;
+  class?: string;
+}
+
+const { entries, class: className } = Astro.props;
+const list = Array.isArray(entries) ? entries : [entries];
+
+/** note 本身常以「待确认：」开头，与 chip 标签重复，展示时去掉前缀。 */
+function pendingNote(note?: string) {
+  if (!note) return '';
+  return note.replace(/^待确认[：:]\s*/, '');
+}
+---
+
+<div class:list={['about-text', className]}>
+  {
+    list.map((entry) =>
+      entry.status === 'ready' ? (
+        <p class="about-text__ready">{entry.value}</p>
+      ) : (
+        <p
+          class="about-text__pending"
+          data-placeholder-key={entry.key}
+          data-placeholder-status="pending"
+          title={entry.note ?? entry.key}
+          aria-label={`占位：${entry.key}（待补充）`}
+        >
+          <span class="about-text__pending-label">待确认</span>
+          <span class="about-text__pending-note">
+            {pendingNote(entry.note) || '文案待补充'}
+          </span>
+        </p>
+      ),
+    )
+  }
+</div>
+
+<style>
+  .about-text {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .about-text__ready {
+    max-width: 42rem;
+    color: var(--color-light-muted);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  /* 待确认文案：一行低调的提示，不占版面、不与正式文案抢注意力。 */
+  .about-text__pending {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    max-width: 42rem;
+    padding-block: var(--space-1);
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .about-text__pending-label {
+    flex: 0 0 auto;
+    padding: 0 var(--space-2);
+    border: 1px dashed var(--color-light-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-light-surface);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  .about-text__pending-note {
+    color: var(--color-light-muted);
+    opacity: 0.85;
+  }
+</style>

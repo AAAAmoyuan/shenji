@@ -1,0 +1,57 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  external = /^https?:\/\//.test(href),
+  disabled = false,
+  class: className,
+} = Astro.props;
+---
+
+{
+  disabled ? (
+    <span class:list={['text-link', 'text-link--disabled', className]} aria-disabled="true">
+      <slot />
+    </span>
+  ) : (
+    <a
+      href={href}
+      class:list={['text-link', className]}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      <slot />
+      {external && <span class="visually-hidden">（在新窗口打开）</span>}
+    </a>
+  )
+}
+
+<style>
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .text-link:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .text-link--disabled {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    cursor: not-allowed;
+  }
+</style>

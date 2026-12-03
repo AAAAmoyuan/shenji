@@ -1,0 +1,115 @@
+/*
+ * Design tokens: the single source of visual values.
+ * Palette is provisional (T3 / framework §1). Replace values here only.
+ */
+:root {
+  /* Color */
+  --color-bg: #0b0d10;
+  --color-surface: #12161b;
+  --color-surface-raised: #171c22;
+  --color-text: #f2f4f7;
+  --color-text-muted: #a8b0ba;
+  --color-border: #2a3139;
+  --color-accent: #7cc7ff;
+  --color-accent-strong: #a8dcff;
+  --color-accent-contrast: #071018;
+  --color-focus: #ffd479;
+  --color-placeholder-bg: #1b2027;
+  --color-placeholder-border: #6b7a8a;
+  --color-placeholder-text: #c9d2dc;
+  --color-danger: #ff8f8f;
+  --color-header-bg: rgb(11 13 16 / 82%);
+  --shadow-color: rgb(0 0 0 / 35%);
+
+  /* Light editorial sections (metrics, products, R&D) */
+  --color-light-bg: #f4f6f8;
+  --color-light-surface: #ffffff;
+  --color-light-text: #0b0d10;
+  --color-light-muted: #52606d;
+  --color-light-border: #d9e0e7;
+  --color-light-accent: #0a66c2;
+  --color-light-accent-strong: #084f99;
+  --color-light-on-accent: #ffffff;
+  --shadow-light-card: 0 1rem 2.5rem rgb(11 13 16 / 10%);
+
+  /* BASS V2 series rows */
+  --color-series-cool-bg: #e8eef4;
+  --color-series-cool-border: #cfdae5;
+
+  /* Contact form and schematic map */
+  --color-contact-field-bg: #eef3f8;
+  --color-contact-field-border: #d5dfe9;
+  --color-contact-error: #b42318;
+  --color-map-bg: #e3eef8;
+  --color-map-line: #c5d9ea;
+  --color-map-pin: #123a63;
+
+  /* Dark solution band */
+  --color-solution-bg: #0b1524;
+  --color-solution-raised: #122033;
+  --color-hero-glow: rgb(50 110 180 / 42%);
+  --hero-scrim-start: rgb(11 13 16 / 94%);
+  --hero-scrim-mid: rgb(11 13 16 / 62%);
+  --hero-scrim-end: rgb(11 13 16 / 18%);
+  --hero-scrim-bottom: rgb(11 13 16 / 88%);
+
+  /* Typography */
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-display: clamp(2.5rem, 6vw, 4.5rem);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+
+  /* Layout */
+  --container-max: 72rem;
+  --container-narrow: 48rem;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+  --section-space: clamp(3rem, 8vw, 7rem);
+
+  /* Shape */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Focus */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* Header */
+  --header-height: 4.75rem;
+
+  /* Layers */
+  --z-header: 1000;
+  --z-skip-link: 1100;
+}

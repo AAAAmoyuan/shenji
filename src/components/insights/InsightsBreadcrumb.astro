@@ -1,0 +1,92 @@
+---
+import { text } from '@/components/config/helpers';
+import Container from '@/components/Container.astro';
+import type { BreadcrumbItem } from '@/lib/content';
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="insights-breadcrumb">
+  <Container>
+    <nav class="insights-breadcrumb__nav" aria-label="面包屑">
+      <ol class="insights-breadcrumb__list">
+        {
+          items.map((item, index) => (
+            <li class="insights-breadcrumb__item">
+              {item.href ? (
+                <a href={item.href}>{text(item.label)}</a>
+              ) : (
+                <span aria-current="page">{text(item.label)}</span>
+              )}
+              {index < items.length - 1 && (
+                <span class="insights-breadcrumb__sep" aria-hidden="true">
+                  ›
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </Container>
+</section>
+
+<style>
+  .insights-breadcrumb {
+    padding-block: var(--space-4) 0;
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+  }
+
+  .insights-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+  }
+
+  .insights-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .insights-breadcrumb__item a,
+  .insights-breadcrumb__item span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: var(--space-1);
+  }
+
+  .insights-breadcrumb__item a {
+    color: var(--color-light-muted);
+  }
+
+  .insights-breadcrumb__item a:hover {
+    color: var(--color-light-accent);
+  }
+
+  .insights-breadcrumb__item span[aria-current="page"] {
+    color: var(--color-light-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .insights-breadcrumb__sep {
+    min-width: auto;
+    min-height: auto;
+    padding-inline: 0;
+    color: var(--color-light-border);
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import Footer from '@/components/Footer.astro';
+import Nav from '@/components/Nav.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  alternates?: { hreflang: string; href: string }[];
+}
+
+const props = Astro.props;
+---
+
+<BaseLayout {...props}>
+  <Nav slot="header" />
+  <slot />
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,212 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import PendingTag from '@/components/config/PendingTag.astro';
+import type { InsightsTopic } from '@/lib/content';
+
+interface Props {
+  topic: InsightsTopic;
+  /** 装饰序号（01 / 02 / 03）；由列表按顺序传入，缺省时不渲染。 */
+  index?: string;
+}
+
+const { topic, index } = Astro.props;
+const isLink = topic.link.behavior === 'link' && Boolean(topic.link.href);
+const Tag = isLink ? 'a' : 'article';
+---
+
+<Tag
+  class:list={['topic-card', { 'topic-card--pending': !isLink }]}
+  href={isLink ? topic.link.href : undefined}
+  title={topic.link.note}
+>
+  <div class="topic-card__media" aria-hidden="true">
+    <ConfigImage
+      asset={topic.image}
+      sizes="(min-width: 64em) 30vw, (min-width: 48em) 45vw, 100vw"
+      tone="dark"
+      bare={true}
+    />
+  </div>
+  <div class="topic-card__scrim" aria-hidden="true"></div>
+
+  {!isLink && (
+    <div class="topic-card__pending">
+      <PendingTag tone="dark" note={topic.link.note} label="链接待确认" />
+    </div>
+  )}
+
+  <div class="topic-card__content">
+    <p class="topic-card__index" aria-hidden="true">{index}</p>
+    <div class="topic-card__text">
+      <h3 class="topic-card__title">{text(topic.title)}</h3>
+      <p class="topic-card__description">{text(topic.description)}</p>
+    </div>
+    <span class="topic-card__arrow" aria-hidden="true">→</span>
+  </div>
+</Tag>
+
+<style>
+  .topic-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: clamp(15rem, 24vw, 19rem);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-solution-bg);
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: 0 0.75rem 2rem rgb(11 13 16 / 18%);
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
+  }
+
+  .topic-card__media,
+  .topic-card__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .topic-card__media {
+    z-index: 0;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .topic-card__media :global(img),
+  .topic-card__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+
+  .topic-card__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: #21323f;
+  }
+
+  /* 专题卡是深色海报封面：占位只保留一行短标签，避免 key 与长说明压住标题。 */
+  .topic-card__media :global(.placeholder .placeholder__kind),
+  .topic-card__media :global(.placeholder .placeholder__key) {
+    display: none;
+  }
+
+  .topic-card__media :global(.placeholder .placeholder__label) {
+    max-width: 12rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    line-height: var(--leading-normal);
+    color: rgb(255 255 255 / 55%);
+  }
+
+  .topic-card__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--space-3);
+    top: var(--space-3);
+    bottom: auto;
+  }
+
+  /* 底部重压暗，保证标题在深色材质图上也清晰。 */
+  .topic-card__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        180deg,
+        rgb(4 10 18 / 0%) 0%,
+        rgb(4 10 18 / 18%) 42%,
+        rgb(4 10 18 / 74%) 82%,
+        rgb(4 10 18 / 92%) 100%
+      );
+  }
+
+  .topic-card__pending {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 3;
+  }
+
+  .topic-card__index {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-5);
+    display: block;
+    color: rgb(255 255 255 / 55%);
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-shadow: 0 1px 8px rgb(4 10 18 / 45%);
+  }
+
+  .topic-card__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-5);
+    padding-top: var(--space-10);
+  }
+
+  .topic-card__text {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .topic-card__title {
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    text-shadow: 0 1px 10px rgb(4 10 18 / 55%);
+  }
+
+  .topic-card__description {
+    color: rgb(232 238 244 / 82%);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+    text-shadow: 0 1px 8px rgb(4 10 18 / 55%);
+  }
+
+  .topic-card__arrow {
+    flex: 0 0 auto;
+    color: var(--color-text);
+    font-size: var(--text-xl);
+    line-height: 1;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  a.topic-card:hover,
+  a.topic-card:focus-visible {
+    color: var(--color-text);
+    transform: translateY(-0.25rem);
+    box-shadow: 0 1.25rem 2.5rem rgb(11 13 16 / 26%);
+  }
+
+  a.topic-card:hover .topic-card__media {
+    transform: scale(1.05);
+  }
+
+  a.topic-card:hover .topic-card__arrow {
+    transform: translateX(0.25rem);
+  }
+
+  .topic-card--pending {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topic-card,
+    .topic-card__media,
+    .topic-card__arrow {
+      transition: none;
+    }
+  }
+</style>

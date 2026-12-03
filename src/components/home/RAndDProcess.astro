@@ -1,0 +1,162 @@
+---
+import Container from '@/components/Container.astro';
+import Value from '@/components/Value.astro';
+import type { PageContent } from '@/lib/content';
+import { entryOf, textOf } from './entries';
+import ProcessIcon from './ProcessIcon.astro';
+import SectionIntro from './SectionIntro.astro';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+const iconNames = [
+  'design',
+  'formulation',
+  'validation',
+  'testing',
+  'pilot',
+  'production',
+] as const;
+
+const stages = Array.from({ length: 6 }, (_, index) => {
+  const number = index + 1;
+  return {
+    icon: iconNames[index],
+    title: entryOf(page, `home.process.stage.${number}.title`),
+    titleEn: entryOf(page, `home.process.stage.${number}.titleEn`),
+    description: entryOf(page, `home.process.stage.${number}.description`),
+  };
+});
+---
+
+<section class="process-section">
+  <Container>
+    <SectionIntro
+      tone="light"
+      eyebrow={textOf(page, 'home.process.eyebrow')}
+      title={textOf(page, 'home.process.heading')}
+      description={textOf(page, 'home.process.description')}
+      ctaLabel={textOf(page, 'home.process.cta')}
+      ctaHref="/technology/"
+    />
+
+    <ol class="process">
+      {
+        stages.map((stage) => (
+          <li class="process__stage">
+            <div class="process__icon">
+              <ProcessIcon name={stage.icon} />
+            </div>
+            <div class="process__text">
+              <h3 class="process__title"><Value entry={stage.title} /></h3>
+              <p class="process__title-en"><Value entry={stage.titleEn} /></p>
+              <p class="process__description"><Value entry={stage.description} /></p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="process__note"><Value entry={entryOf(page, 'home.process.note')} /></p>
+  </Container>
+</section>
+
+<style>
+  .process-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .process {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 1.375rem;
+    width: 1px;
+    background: var(--color-light-border);
+  }
+
+  .process__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .process__icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    background: var(--color-light-bg);
+  }
+
+  .process__text {
+    display: grid;
+    gap: var(--space-1);
+    padding-bottom: var(--space-2);
+  }
+
+  .process__title {
+    color: var(--color-light-text);
+    font-size: var(--text-lg);
+  }
+
+  .process__title-en {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .process__description {
+    margin-top: var(--space-2);
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .process__note {
+    margin-top: var(--space-6);
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (--bp-lg) {
+    .process {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .process::before {
+      top: 1.375rem;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 1px;
+    }
+
+    .process__stage {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      padding-right: var(--space-2);
+    }
+
+    .process__icon {
+      justify-self: start;
+    }
+  }
+</style>

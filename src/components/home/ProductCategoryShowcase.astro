@@ -1,0 +1,216 @@
+---
+import AssetImage from '@/components/AssetImage.astro';
+import Container from '@/components/Container.astro';
+import Value from '@/components/Value.astro';
+import type { PageContent } from '@/lib/content';
+import { entryOf, textOf } from './entries';
+import SectionIntro from './SectionIntro.astro';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+const assetKeys = [
+  'products.c-bass.card',
+  'products.v-bass.card',
+  'products.t-bass.card',
+];
+const cardLinks = [
+  '/products/acoustic-microspheres/c-series/',
+  '/products/acoustic-microspheres/v1/',
+  '/products/acoustic-microspheres/t1/',
+];
+
+const cards = Array.from({ length: 3 }, (_, index) => {
+  const number = index + 1;
+  return {
+    assetKey: assetKeys[index],
+    href: cardLinks[index],
+    name: entryOf(page, `home.products.card.${number}.name`),
+    nameEn: entryOf(page, `home.products.card.${number}.nameEn`),
+    summary: entryOf(page, `home.products.card.${number}.summary`),
+  };
+});
+---
+
+<section class="products-section">
+  <Container>
+    <div class="products-layout">
+      <SectionIntro
+        tone="light"
+        eyebrow={textOf(page, 'home.products.eyebrow')}
+        title={textOf(page, 'home.products.heading')}
+        description={textOf(page, 'home.products.description')}
+        ctaLabel={textOf(page, 'home.products.cta')}
+        ctaHref="/products/"
+      />
+
+      <div class="product-cards">
+        {
+          cards.map((card) => (
+            <a class="product-card" href={card.href}>
+              <div class="product-card__media">
+                <AssetImage
+                  assetKey={card.assetKey}
+                  sizes="(min-width: 64em) 24vw, (min-width: 48em) 40vw, 100vw"
+                />
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title"><Value entry={card.name} /></h3>
+                <p class="product-card__en"><Value entry={card.nameEn} /></p>
+                <p class="product-card__summary"><Value entry={card.summary} /></p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .products-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+    background: var(--color-light-bg);
+    color: var(--color-light-text);
+  }
+
+  .products-layout {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .product-cards {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .product-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-md);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+    box-shadow: var(--shadow-light-card);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .product-card:hover {
+    transform: translateY(-0.25rem);
+    border-color: var(--color-light-accent);
+  }
+
+  .product-card__media {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--color-light-border);
+  }
+
+  .product-card__media :global(img),
+  .product-card__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .product-card:hover .product-card__media :global(img),
+  .product-card:hover .product-card__media :global(.placeholder) {
+    transform: scale(1.035);
+  }
+
+  .product-card__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .product-card__body {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    padding-right: var(--space-12);
+  }
+
+  .product-card__title {
+    color: var(--color-light-text);
+    font-size: var(--text-xl);
+  }
+
+  .product-card__en {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .product-card__summary {
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .card-arrow {
+    position: absolute;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-light-border);
+    border-radius: 50%;
+    color: var(--color-light-accent);
+    font-size: var(--text-lg);
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .product-card:hover .card-arrow {
+    transform: translateX(0.2rem);
+    border-color: var(--color-light-accent);
+  }
+
+  .product-card:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (--bp-md) {
+    .product-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--bp-lg) {
+    .product-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (--bp-xl) {
+    .products-layout {
+      grid-template-columns: minmax(15rem, 0.78fr) minmax(0, 2.22fr);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-card__media :global(img),
+    .product-card__media :global(.placeholder),
+    .card-arrow {
+      transition: none;
+    }
+  }
+</style>

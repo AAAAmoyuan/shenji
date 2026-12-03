@@ -1,0 +1,33 @@
+---
+import Nav from '@/components/Nav.astro';
+import ProductSeriesRow from '@/components/products-v2/ProductSeriesRow.astro';
+import SeriesHero from '@/components/products-v2/SeriesHero.astro';
+import GlobalFooter from '@/components/site/GlobalFooter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contentStore } from '@/lib/content';
+import { getAlternates } from '@/lib/i18n';
+
+const page = await contentStore.getPage('products');
+const config = await contentStore.getBassSeriesPageV2();
+const alternates = getAlternates(page, Astro.site);
+---
+
+<BaseLayout
+  title={page.title.value}
+  description={page.description.value}
+  alternates={alternates}
+  footerMode="flush"
+>
+  <Nav slot="header" />
+
+  <div class="bass-v2-page">
+    <SeriesHero hero={config.hero} />
+    {
+      config.rows.map((row) => (
+        <ProductSeriesRow row={row} />
+      ))
+    }
+  </div>
+
+  <GlobalFooter footer={config.footer} slot="footer" />
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+import Container from '@/components/Container.astro';
+import Value from '@/components/Value.astro';
+import type { PageContent } from '@/lib/content';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+---
+
+<header class="page-hero">
+  <Container>
+    <p class="page-hero__eyebrow">栏目占位</p>
+    <h1>{page.title.value}</h1>
+    <p class="page-hero__purpose">{page.purpose.value}</p>
+  </Container>
+</header>
+
+<Container>
+  <div class="page-sections">
+    {
+      page.sections.map((section) => (
+        <section id={section.id} class="page-section">
+          <h2>{section.title.status === 'ready' ? section.title.value : section.id}</h2>
+          <div class:list={['page-section__entries', `page-section__entries--${section.kind}`]}>
+            {section.entries.map((entry) => (
+              <Value entry={entry} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Container>
+
+<style>
+  .page-hero {
+    padding-block: calc(var(--header-height) + var(--space-4)) var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .page-hero__eyebrow {
+    margin-bottom: var(--space-3);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-display);
+  }
+
+  .page-hero__purpose {
+    max-width: 40rem;
+    margin-top: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .page-sections {
+    display: grid;
+    gap: var(--space-10);
+    padding-block: var(--space-10);
+  }
+
+  .page-section {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .page-section h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .page-section__entries {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .page-section__entries--cards {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .page-section__entries--list {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .page-section__entries--stats {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+</style>

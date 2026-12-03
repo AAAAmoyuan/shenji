@@ -1,0 +1,376 @@
+---
+import AssetImage from '@/components/AssetImage.astro';
+import Button from '@/components/Button.astro';
+import Container from '@/components/Container.astro';
+import Value from '@/components/Value.astro';
+import type { PageContent } from '@/lib/content';
+import { entryOf } from './entries';
+
+interface Props {
+  page: PageContent;
+}
+
+const { page } = Astro.props;
+const eyebrow = entryOf(page, 'home.hero.eyebrow');
+const line1 = entryOf(page, 'home.hero.title.line1');
+const line2 = entryOf(page, 'home.hero.title.line2');
+const description = entryOf(page, 'home.hero.description');
+const ctaPrimary = entryOf(page, 'home.hero.cta.primary');
+const ctaSecondary = entryOf(page, 'home.hero.cta.secondary');
+const productName = entryOf(page, 'home.hero.product.name');
+const productLabel = entryOf(page, 'home.hero.product.label');
+const index = entryOf(page, 'home.hero.index');
+
+const slideKeys = [
+  'home.hero.background',
+  'home.hero.slide.2',
+  'home.hero.slide.3',
+];
+---
+
+<section class="hero">
+  <div class="hero__carousel" data-hero-carousel aria-hidden="true">
+    {
+      slideKeys.map((key, slideIndex) => (
+        <div class:list={['hero__slide', { 'is-active': slideIndex === 0 }]} data-hero-slide>
+          <AssetImage
+            assetKey={key}
+            loading={slideIndex === 0 ? 'eager' : 'lazy'}
+            sizes="100vw"
+          />
+        </div>
+      ))
+    }
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="hero__content">
+      <p class="hero__eyebrow"><Value entry={eyebrow} /></p>
+      <h1 class="hero__title">
+        <span><Value entry={line1} /></span>
+        <span><Value entry={line2} /></span>
+      </h1>
+      <p class="hero__description"><Value entry={description} /></p>
+      <div class="hero__actions">
+        <Button href="/products/"><Value entry={ctaPrimary} /></Button>
+        <Button href="/solutions/" variant="secondary">
+          <Value entry={ctaSecondary} />
+        </Button>
+      </div>
+    </div>
+  </Container>
+
+  <div class="hero__meta">
+    <Container>
+      <div class="hero__meta-inner">
+        <div class="hero__meta-left">
+          <span class="hero__index" data-hero-index><Value entry={index} /></span>
+          <button
+            type="button"
+            class="hero__toggle"
+            data-hero-toggle
+            aria-pressed="false"
+            aria-label="暂停背景轮播"
+            hidden
+          >
+            暂停轮播
+          </button>
+        </div>
+        <div class="hero__product">
+          <p class="hero__product-name"><Value entry={productName} /></p>
+          <p class="hero__product-label"><Value entry={productLabel} /></p>
+        </div>
+      </div>
+    </Container>
+  </div>
+</section>
+
+<script>
+  function initHeroCarousel() {
+    document.querySelectorAll<HTMLElement>('[data-hero-carousel]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+      if (slides.length < 2) return;
+
+      const hero = root.closest<HTMLElement>('.hero');
+      const indexEl = hero?.querySelector<HTMLElement>('[data-hero-index]');
+      const toggle = hero?.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (reduce.matches) return;
+
+      let current = 0;
+      let timer: number | undefined;
+      let paused = false;
+
+      const show = (next: number) => {
+        slides[current]?.classList.remove('is-active');
+        current = (next + slides.length) % slides.length;
+        slides[current]?.classList.add('is-active');
+        if (indexEl) {
+          indexEl.textContent = String(current + 1).padStart(2, '0');
+        }
+      };
+
+      const stop = () => {
+        if (timer !== undefined) {
+          window.clearInterval(timer);
+          timer = undefined;
+        }
+      };
+
+      const start = () => {
+        if (timer !== undefined) return;
+        timer = window.setInterval(() => {
+          if (!root.isConnected) {
+            stop();
+            return;
+          }
+          if (!document.hidden && !paused) show(current + 1);
+        }, 6500);
+      };
+
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          paused = !paused;
+          toggle.setAttribute('aria-pressed', String(paused));
+          toggle.textContent = paused ? '播放轮播' : '暂停轮播';
+          toggle.setAttribute('aria-label', paused ? '播放背景轮播' : '暂停背景轮播');
+          if (paused) stop();
+          else start();
+        });
+      }
+
+      reduce.addEventListener('change', () => {
+        if (reduce.matches) {
+          stop();
+          paused = true;
+          if (toggle) toggle.hidden = true;
+        } else {
+          paused = false;
+          start();
+        }
+      });
+
+      start();
+    });
+  }
+
+  document.addEventListener('astro:page-load', initHeroCarousel);
+  initHeroCarousel();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(34rem, 72vh, 43rem);
+    overflow: hidden;
+    padding-block: calc(var(--header-height) + var(--space-10)) var(--space-12);
+    background: var(--color-bg);
+  }
+
+  .hero__carousel,
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__carousel {
+    z-index: 0;
+  }
+
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-out);
+  }
+
+  .hero__slide.is-active {
+    opacity: 1;
+  }
+
+  .hero__slide :global(.responsive-image),
+  .hero__slide :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__slide :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .hero__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 52%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--hero-scrim-end) 0%,
+        transparent 45%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-5);
+    max-width: 39rem;
+    padding-block: var(--space-8) var(--space-16);
+  }
+
+  .hero__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    line-height: var(--leading-normal);
+    text-transform: uppercase;
+  }
+
+  .hero__title {
+    display: grid;
+    gap: var(--space-1);
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    letter-spacing: -0.055em;
+    line-height: 1.02;
+  }
+
+  .hero__title > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero__description {
+    max-width: 36rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .hero__meta {
+    position: absolute;
+    right: 0;
+    bottom: var(--space-6);
+    left: 0;
+    z-index: 2;
+  }
+
+  .hero__meta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .hero__meta-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .hero__index {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    line-height: 1;
+  }
+
+  .hero__toggle {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-header-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .hero__toggle[hidden] {
+    display: none;
+  }
+
+  .hero__toggle:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .hero__product {
+    text-align: right;
+  }
+
+  .hero__product-name {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    letter-spacing: 0.08em;
+  }
+
+  .hero__product-label {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (width < 48em) {
+    .hero {
+      align-items: flex-end;
+      min-height: clamp(34rem, 82vh, 42rem);
+    }
+
+    .hero__scrim {
+      background:
+        linear-gradient(
+          180deg,
+          var(--hero-scrim-end) 0%,
+          var(--hero-scrim-mid) 30%,
+          var(--hero-scrim-start) 100%
+        );
+    }
+
+    .hero__content {
+      padding-block: var(--space-6) var(--space-12);
+    }
+
+    .hero__description {
+      font-size: var(--text-base);
+    }
+
+    .hero__product {
+      text-align: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slide {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,130 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  tone?: 'dark' | 'light';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  tone = 'dark',
+  type = 'button',
+  disabled = false,
+  class: className,
+} = Astro.props;
+
+const classes = ['btn', `btn--${variant}`, `btn--tone-${tone}`, className];
+---
+
+{
+  href ? (
+    disabled ? (
+      <span class:list={[...classes, 'btn--disabled']} aria-disabled="true">
+        <slot />
+      </span>
+    ) : (
+      <a href={href} class:list={classes}>
+        <slot />
+      </a>
+    )
+  ) : (
+    <button type={type} disabled={disabled} class:list={classes}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .btn--primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .btn--primary:hover {
+    background: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+    color: var(--color-accent-contrast);
+  }
+
+  .btn--secondary {
+    background: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .btn--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn--ghost {
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  .btn--ghost:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .btn--tone-light.btn--primary {
+    background: var(--color-light-accent);
+    border-color: var(--color-light-accent);
+    color: var(--color-light-on-accent);
+  }
+
+  .btn--tone-light.btn--primary:hover {
+    background: var(--color-light-accent-strong);
+    border-color: var(--color-light-accent-strong);
+    color: var(--color-light-on-accent);
+  }
+
+  .btn--tone-light.btn--secondary {
+    border-color: var(--color-light-border);
+    color: var(--color-light-text);
+  }
+
+  .btn--tone-light.btn--secondary:hover {
+    border-color: var(--color-light-accent);
+    color: var(--color-light-accent);
+  }
+
+  .btn--tone-light.btn--ghost {
+    color: var(--color-light-accent);
+  }
+
+  .btn--tone-light.btn--ghost:hover {
+    color: var(--color-light-accent-strong);
+  }
+
+  .btn--disabled,
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+</style>

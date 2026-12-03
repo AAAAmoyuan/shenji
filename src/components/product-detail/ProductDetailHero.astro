@@ -1,0 +1,225 @@
+---
+import Container from '@/components/Container.astro';
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import PendingTag from '@/components/config/PendingTag.astro';
+import { text } from '@/components/config/helpers';
+import type { ProductDetailHeroConfig } from '@/lib/content';
+
+interface Props {
+  hero: ProductDetailHeroConfig;
+}
+
+const { hero } = Astro.props;
+---
+
+<section class="pd-hero" aria-labelledby="pd-hero-title">
+  <div class="pd-hero__glow" aria-hidden="true"></div>
+  <Container>
+    <nav class="pd-hero__crumb" aria-label="面包屑">
+      <a href={hero.breadcrumbParentHref}>{text(hero.breadcrumbParent)}</a>
+      <span class="pd-hero__crumb-sep" aria-hidden="true">/</span>
+      <span aria-current="page">{text(hero.breadcrumbCurrent)}</span>
+    </nav>
+    <div class="pd-hero__grid">
+      <div class="pd-hero__copy">
+        <p class="pd-eyebrow">{text(hero.eyebrow)}</p>
+        <h1 id="pd-hero-title">{text(hero.title)}</h1>
+        <p class="pd-hero__subtitle">{text(hero.subtitle)}</p>
+        <div class="pd-hero__description">
+          {
+            hero.description.map((line) =>
+              line.status === 'ready' ? (
+                <p>{text(line)}</p>
+              ) : (
+                <p class="pd-hero__description-pending">
+                  <PendingTag note={line.note} tone="dark" label="介绍待补充" />
+                </p>
+              ),
+            )
+          }
+        </div>
+        <div class="pd-hero__actions">
+          <a class="pd-button pd-button--solid" href="#specs">{text(hero.primaryButton)}</a>
+          <a class="pd-button pd-button--ghost" href="/contact/">{text(hero.secondaryButton)}</a>
+        </div>
+      </div>
+      <div class="pd-hero__media">
+        <ConfigImage
+          asset={hero.heroImage}
+          loading="eager"
+          tone="dark"
+          placeholderLabel="产品材料视觉待确认"
+        />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .pd-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--space-16) + var(--space-4)) 0 var(--space-12);
+    background: var(--pd-navy-900, #061724);
+    color: #f4f8fb;
+  }
+
+  .pd-hero__glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 78% 40%, rgb(67 151 208 / 32%), transparent 32%),
+      linear-gradient(110deg, rgb(6 23 36 / 98%) 0%, rgb(6 23 36 / 80%) 46%, rgb(6 23 36 / 26%) 100%);
+  }
+
+  .pd-hero__crumb,
+  .pd-hero__grid {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pd-hero__crumb {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+    color: rgb(231 242 249 / 60%);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+  }
+
+  .pd-hero__crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -13px;
+    padding-inline: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pd-hero__crumb a:hover,
+  .pd-hero__crumb a:focus-visible {
+    color: #fff;
+  }
+
+  .pd-hero__crumb-sep {
+    color: rgb(231 242 249 / 35%);
+  }
+
+  .pd-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .pd-eyebrow {
+    margin: 0 0 var(--space-4);
+    color: #76b9e2;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .pd-hero h1 {
+    max-width: 30rem;
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+  }
+
+  .pd-hero__subtitle {
+    margin: var(--space-5) 0 0;
+    color: #b8d6e8;
+    font-size: var(--text-lg);
+  }
+
+  .pd-hero__description {
+    max-width: 34rem;
+    margin-top: var(--space-5);
+  }
+
+  .pd-hero__description p {
+    margin: 0 0 var(--space-3);
+    color: rgb(234 244 250 / 72%);
+    line-height: 1.9;
+  }
+
+  .pd-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .pd-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid currentColor;
+    color: #fff;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .pd-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .pd-button--solid {
+    background: #2f94ce;
+    border-color: #2f94ce;
+  }
+
+  .pd-button--solid:hover {
+    background: #56aada;
+  }
+
+  .pd-button--ghost {
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .pd-button--ghost:hover {
+    background: rgb(47 148 206 / 35%);
+  }
+
+  .pd-hero__media {
+    position: relative;
+    min-height: 24rem;
+    border: 1px solid rgb(151 208 239 / 25%);
+    background: #0b2738;
+    box-shadow: 0 2rem 5rem rgb(0 0 0 / 24%);
+  }
+
+  @media (max-width: 1024px) {
+    .pd-hero__grid {
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pd-hero {
+      padding: var(--space-10) 0 var(--space-8);
+    }
+
+    .pd-hero__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .pd-hero__media {
+      min-height: 16rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pd-button {
+      transition: none;
+    }
+  }
+</style>

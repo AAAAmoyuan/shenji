@@ -1,0 +1,279 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+import PendingTag from '@/components/config/PendingTag.astro';
+import Container from '@/components/Container.astro';
+import type { AboutHistoryConfig } from '@/lib/content';
+import AboutText from './AboutText.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  history: AboutHistoryConfig;
+}
+
+const { history } = Astro.props;
+---
+
+<section
+  id="about-history"
+  class="about-history"
+  aria-labelledby="about-history-title"
+>
+  <Container>
+    <div class="about-history__layout">
+      <div class="about-history__copy">
+        <SectionHeading
+          number={history.number}
+          title={history.title}
+          english={history.english}
+          headingId="about-history-title"
+        />
+
+        <AboutText entries={history.intro} class="about-history__intro" />
+
+        <ol class="about-timeline">
+          {
+            history.timeline.map((item) => (
+              <li class="about-timeline__item">
+                <span class="about-timeline__year">{text(item.year)}</span>
+                <span class="about-timeline__dot" aria-hidden="true" />
+                {item.text.status === 'ready' ? (
+                  <span class="about-timeline__text">{text(item.text)}</span>
+                ) : (
+                  <PendingTag note={item.text.key} label="事件待确认" />
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <figure class="about-history__media">
+        <div class="about-history__frame">
+          <ConfigImage
+            asset={history.image}
+            sizes="(min-width: 64em) 42vw, 100vw"
+            loading="eager"
+          />
+        </div>
+        <figcaption class="about-history__caption">
+          {
+            history.imageCaption.map((line) =>
+              line.status === 'ready' ? (
+                <span class="about-history__caption-ready">{line.value}</span>
+              ) : (
+                <PendingTag tone="dark" note={line.key} />
+              ),
+            )
+          }
+        </figcaption>
+      </figure>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .about-history {
+    padding-block: calc(var(--section-space) * 0.75);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-text);
+  }
+
+  .about-history__layout {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .about-history__copy {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .about-history__intro {
+    max-width: 38rem;
+  }
+
+  .about-timeline {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    will-change: transform, opacity;
+    contain: layout paint;
+  }
+
+  .about-timeline__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem 0.875rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.25rem 0;
+    border-radius: var(--radius-sm);
+    will-change: transform, opacity;
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease,
+      padding 0.22s ease;
+  }
+
+  .about-timeline__item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(50% + 0.35rem);
+    left: calc(4rem + 0.5rem + 0.4375rem);
+    bottom: calc(-50% + 0.35rem);
+    width: 1px;
+    background: var(--color-series-cool-border);
+    transition: background 0.22s ease, opacity 0.22s ease;
+  }
+
+  .about-timeline__year {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: calc(var(--text-sm) * 0.88);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.01em;
+    text-align: right;
+    transition: color 0.22s ease;
+  }
+
+  .about-timeline__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    justify-self: center;
+    border: 1px solid var(--color-light-muted);
+    border-radius: var(--radius-pill);
+    background: var(--color-series-cool-bg);
+    transition:
+      border-color 0.22s ease,
+      background 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .about-timeline__text {
+    color: var(--color-light-muted);
+    font-size: calc(var(--text-sm) * 0.85);
+    line-height: var(--leading-normal);
+    transition: color 0.22s ease;
+  }
+
+  /* ── hover: 当前节点放大（纯 transform）+ 高亮色 ── */
+  .about-timeline__item:hover {
+    transform: scale(1.18);
+    transform-origin: left center;
+    z-index: 2;
+    background: rgba(44, 131, 189, 0.1);
+  }
+
+  .about-timeline__item:hover .about-timeline__year {
+    color: var(--color-light-accent);
+  }
+
+  .about-timeline__item:hover .about-timeline__dot {
+    border-color: var(--color-light-accent);
+    background: var(--color-light-accent);
+    box-shadow: 0 0 0 3px rgba(44, 131, 189, 0.2);
+  }
+
+  .about-timeline__item:hover .about-timeline__text {
+    color: var(--color-light-text);
+  }
+
+  /* 相邻节点微高亮 + 视觉让开 */
+  .about-timeline__item:hover + .about-timeline__item {
+    transform: translateY(0.25rem);
+  }
+
+  .about-timeline__item:has(+ .about-timeline__item:hover) {
+    transform: translateY(-0.25rem);
+  }
+
+  .about-timeline__item:hover + .about-timeline__item .about-timeline__dot,
+  .about-timeline__item:has(+ .about-timeline__item:hover) .about-timeline__dot {
+    border-color: var(--color-light-accent);
+    background: rgba(44, 131, 189, 0.28);
+  }
+
+  /* ── 灰色化：用 :has() 检测内部是否有 item hover ── */
+  .about-timeline:has(.about-timeline__item:hover) .about-timeline__item:not(:hover) {
+    opacity: 0.35;
+  }
+
+  .about-timeline:has(.about-timeline__item:hover) .about-timeline__item:not(:hover)::before {
+    opacity: 0.3;
+  }
+
+  /* 邻居例外：视觉让开的同时保持亮度（提 specificity 覆盖灰色化） */
+  .about-timeline:has(.about-timeline__item:hover) .about-timeline__item:hover + .about-timeline__item,
+  .about-timeline:has(.about-timeline__item:hover) .about-timeline__item:has(+ .about-timeline__item:hover) {
+    opacity: 1;
+  }
+
+  /* ── 键盘可访问性：只给 outline，不做 transform ── */
+  .about-timeline__item:focus-within {
+    outline: none;
+  }
+
+  .about-timeline__item:focus-visible {
+    outline: 2px solid var(--color-light-accent);
+    outline-offset: 2px;
+  }
+
+  .about-history__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-light-border);
+  }
+
+  .about-history__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-history__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-history__media :global(.config-image__preview) {
+    top: var(--space-3);
+    right: var(--space-3);
+    bottom: auto;
+    left: auto;
+  }
+
+  .about-history__caption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-8) var(--space-4) var(--space-4);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgb(6 10 15 / 78%) 58%,
+      rgb(6 10 15 / 90%) 100%
+    );
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .about-history__caption-ready {
+    color: var(--color-text);
+  }
+
+  @media (--bp-lg) {
+    .about-history__layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-12);
+    }
+  }
+</style>

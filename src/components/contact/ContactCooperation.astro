@@ -1,0 +1,179 @@
+---
+import { text } from '@/components/config/helpers';
+import PendingTag from '@/components/config/PendingTag.astro';
+import Container from '@/components/Container.astro';
+import type { ContactCooperationConfig } from '@/lib/content';
+import ContactHeading from './ContactHeading.astro';
+import ContactIcon from './ContactIcon.astro';
+
+interface Props {
+  cooperation: ContactCooperationConfig;
+}
+
+const { cooperation } = Astro.props;
+---
+
+<section
+  id="contact-cooperation"
+  class="contact-cooperation"
+  aria-labelledby="contact-cooperation-title"
+>
+  <Container>
+    <div class="contact-cooperation__head">
+      <ContactHeading
+        number={cooperation.number}
+        title={cooperation.title}
+        english={cooperation.english}
+        headingId="contact-cooperation-title"
+      />
+      <p class="contact-cooperation__intro">{text(cooperation.intro)}</p>
+    </div>
+
+    <ul class="contact-cooperation__list">
+      {
+        cooperation.items.map((item) => (
+          <li>
+            <button
+              type="button"
+              class="cooperation-item"
+              data-contact-scroll
+              data-consultation={item.targetField}
+            >
+              <span class="cooperation-item__icon">
+                <ContactIcon name={item.icon} size={28} />
+              </span>
+              <h3 class="cooperation-item__title">{text(item.title)}</h3>
+              <span class="cooperation-item__description">
+                <PendingTag
+                  note={item.description.note}
+                  label="说明待确认"
+                />
+              </span>
+              <span class="cooperation-item__arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .contact-cooperation {
+    padding-block: var(--section-space);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+  }
+
+  .contact-cooperation__head {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .contact-cooperation__intro {
+    max-width: 40rem;
+    color: var(--color-light-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .contact-cooperation__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cooperation-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon title arrow"
+      "icon description arrow";
+    gap: var(--space-1) var(--space-4);
+    align-items: start;
+    width: 100%;
+    min-height: 100%;
+    padding: var(--space-5) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .cooperation-item:hover {
+    border-color: var(--color-light-border);
+    background: var(--color-light-bg);
+  }
+
+  .cooperation-item__icon {
+    grid-area: icon;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--color-light-accent);
+  }
+
+  .cooperation-item__title {
+    grid-area: title;
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .cooperation-item__description {
+    grid-area: description;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+  }
+
+  .cooperation-item__arrow {
+    grid-area: arrow;
+    align-self: center;
+    color: var(--color-light-accent);
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+
+  @media (--bp-md) {
+    .contact-cooperation__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (--bp-lg) {
+    .contact-cooperation__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .cooperation-item {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "icon arrow"
+        "title title"
+        "description description";
+      align-content: start;
+      gap: var(--space-3) var(--space-2);
+      padding: var(--space-4) var(--space-3);
+    }
+
+    .cooperation-item__arrow {
+      align-self: start;
+    }
+  }
+</style>

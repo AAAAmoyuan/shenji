@@ -1,0 +1,5598 @@
+{
+  "browser": "edge",
+  "browserVersion": "140.0.3485.81",
+  "baseUrl": "http://127.0.0.1:4322",
+  "generatedAt": "2026-10-25T09:41:14.118Z",
+  "viewports": [
+    "320x568",
+    "375x812",
+    "390x844",
+    "430x932",
+    "844x390",
+    "768x1024",
+    "1024x768",
+    "1280x720",
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+  ],
+  "pages": [
+    "/",
+    "/products/",
+    "/solutions/",
+    "/technology/",
+    "/capabilities/",
+    "/about/",
+    "/insights/",
+    "/contact/",
+    "/products/acoustic-microspheres/c1/",
+    "/legal/privacy/",
+    "/en/",
+    "/does-not-exist/"
+  ],
+  "totals": {
+    "checks": 132,
+    "failures": 0,
+    "breakpointFailures": 0,
+    "externalRequests": 0
+  },
+  "breakpointChecks": [
+    {
+      "width": 479,
+      "navMode": "mobile",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 480,
+      "navMode": "mobile",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 767,
+      "navMode": "mobile",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 768,
+      "navMode": "mobile",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 1023,
+      "navMode": "mobile",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 1024,
+      "navMode": "desktop",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 1439,
+      "navMode": "desktop",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    },
+    {
+      "width": 1440,
+      "navMode": "desktop",
+      "overflow": 0,
+      "headerHeight": 76,
+      "overlap": false
+    }
+  ],
+  "failures": [],
+  "results": [
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 0,
+          "naturalHeight": 0
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/products/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/solutions/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/technology/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/capabilities/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/about/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/insights/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/contact/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/products/acoustic-microspheres/c1/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/legal/privacy/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/en/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "320x568",
+      "path": "/does-not-exist/",
+      "mobilePanel": {
+        "left": 48,
+        "right": 304,
+        "viewport": 320,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 0,
+          "naturalHeight": 0
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/products/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/solutions/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/technology/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/capabilities/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 199,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/about/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 185,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/insights/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 176,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/contact/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/products/acoustic-microspheres/c1/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/legal/privacy/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/en/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "375x812",
+      "path": "/does-not-exist/",
+      "mobilePanel": {
+        "left": 103,
+        "right": 359,
+        "viewport": 375,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 0,
+          "naturalHeight": 0
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/products/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/solutions/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/technology/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/capabilities/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 199,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/about/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 185,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/insights/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 176,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/contact/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/products/acoustic-microspheres/c1/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/legal/privacy/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/en/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "390x844",
+      "path": "/does-not-exist/",
+      "mobilePanel": {
+        "left": 118,
+        "right": 374,
+        "viewport": 390,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 179,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 0,
+          "naturalHeight": 0
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/products/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/solutions/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/technology/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/capabilities/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 199,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/about/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 185,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/insights/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 176,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/contact/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/products/acoustic-microspheres/c1/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/legal/privacy/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/en/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "430x932",
+      "path": "/does-not-exist/",
+      "mobilePanel": {
+        "left": 157,
+        "right": 413,
+        "viewport": 430,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 188,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 0,
+          "naturalHeight": 0
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/products/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/solutions/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/technology/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/capabilities/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/about/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/insights/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/contact/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/products/acoustic-microspheres/c1/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/legal/privacy/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/en/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "844x390",
+      "path": "/does-not-exist/",
+      "mobilePanel": {
+        "left": 554,
+        "right": 810,
+        "viewport": 844,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 202,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/products/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/solutions/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/technology/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/capabilities/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 224,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/about/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/insights/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/contact/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/products/acoustic-microspheres/c1/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/legal/privacy/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/en/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "mobile",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "768x1024",
+      "path": "/does-not-exist/",
+      "mobilePanel": {
+        "left": 481,
+        "right": 737,
+        "viewport": 768,
+        "inside": true,
+        "overflow": 0
+      }
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 188,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/products/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/solutions/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/technology/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/capabilities/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/about/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/insights/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/contact/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/products/acoustic-microspheres/c1/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/legal/privacy/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/en/"
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1024x768",
+      "path": "/does-not-exist/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 188,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/products/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/solutions/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/technology/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/capabilities/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/about/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/insights/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/contact/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/products/acoustic-microspheres/c1/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/legal/privacy/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/en/"
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1280x720",
+      "path": "/does-not-exist/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 188,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/products/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/solutions/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/technology/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/capabilities/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/about/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/insights/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/contact/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/products/acoustic-microspheres/c1/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/legal/privacy/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/en/"
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1366x768",
+      "path": "/does-not-exist/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 188,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/products/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/solutions/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/technology/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/capabilities/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 173,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/about/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/insights/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/contact/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/products/acoustic-microspheres/c1/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/legal/privacy/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/en/"
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1440x900",
+      "path": "/does-not-exist/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 188,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        8,
+        8,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔微球材料视觉示意 1",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多孔微球材料视觉示意 2",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔微球材料视觉示意 3",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "声学功能微球材料示意",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "材料视觉背景示意",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，BASS 产品系列 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "球形多孔材料示意，C-BASS 材料图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗球形多孔材料示意，V-BASS 材料图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/products/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": null,
+      "overlap": null,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，解决方案 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，产品原理步骤 1 开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球体材料示意，C-BASS 产品系列图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，V-BASS 产品系列图开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，工程支持背景开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/solutions/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/technology/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 92,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/capabilities/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 209,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "多孔球形材料视觉示意，发展历程图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        }
+      ],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/about/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        6
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/acoustic-porous.webp",
+          "alt": "单颗多孔球体材料示意，精选资讯图开发预览",
+          "width": "900",
+          "height": "507",
+          "naturalWidth": 900,
+          "naturalHeight": 507
+        },
+        {
+          "src": "/assets/materials/hero-porous-2.webp",
+          "alt": "多颗多孔球体材料示意，专题「材料技术」开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "多孔球体材料视觉示意，新闻与洞察 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/insights/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 172,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 5,
+      "hasSearch": 0,
+      "formCount": 1,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [
+        {
+          "src": "/assets/materials/hero-porous.webp",
+          "alt": "多孔球体材料视觉示意，联系我们 Hero 开发预览",
+          "width": "1400",
+          "height": "788",
+          "naturalWidth": 1400,
+          "naturalHeight": 788
+        },
+        {
+          "src": "/assets/materials/hero-porous-3.webp",
+          "alt": "深色多孔材料纹理示意，联系页 CTA 开发预览",
+          "width": "1600",
+          "height": "640",
+          "naturalWidth": 1600,
+          "naturalHeight": 640
+        }
+      ],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/contact/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/products/acoustic-microspheres/c1/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/legal/privacy/"
+    },
+    {
+      "status": 200,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 96,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/en/"
+    },
+    {
+      "status": 404,
+      "overflow": 0,
+      "headerPosition": "fixed",
+      "headerHeight": 76,
+      "headerBottom": 76,
+      "firstContentTop": 128,
+      "overlap": false,
+      "navMode": "desktop",
+      "footerNavLinks": 8,
+      "hasSearch": 0,
+      "formCount": 0,
+      "langLinkCount": 0,
+      "headerBackground": "rgba(11, 13, 16, 0.82)",
+      "keyLinks": [
+        3,
+        3,
+        5
+      ],
+      "images": [],
+      "small": [],
+      "viewport": "1920x1080",
+      "path": "/does-not-exist/"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+---
+import Button from '@/components/Button.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  tone?: 'dark' | 'light';
+  headingId?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  ctaLabel,
+  ctaHref,
+  tone = 'dark',
+  headingId,
+} = Astro.props;
+---
+
+<header class:list={['section-intro', `section-intro--${tone}`]}>
+  {eyebrow && <p class="section-intro__eyebrow">{eyebrow}</p>}
+  <h2 id={headingId} class="section-intro__title">{title}</h2>
+  {description && <p class="section-intro__description">{description}</p>}
+  {
+    ctaLabel && ctaHref && (
+      <div class="section-intro__cta">
+        <Button href={ctaHref} variant="secondary" tone={tone}>
+          {ctaLabel} →
+        </Button>
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .section-intro {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .section-intro__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .section-intro__title {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: var(--leading-tight);
+  }
+
+  .section-intro__description {
+    max-width: 34rem;
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  .section-intro--light .section-intro__eyebrow {
+    color: var(--color-light-accent);
+  }
+
+  .section-intro--light .section-intro__title {
+    color: var(--color-light-text);
+  }
+
+  .section-intro--light .section-intro__description {
+    color: var(--color-light-muted);
+  }
+
+  .section-intro__cta {
+    margin-top: var(--space-2);
+  }
+
+</style>

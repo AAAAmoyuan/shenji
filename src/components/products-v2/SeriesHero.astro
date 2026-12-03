@@ -1,0 +1,167 @@
+---
+import Container from '@/components/Container.astro';
+import type { SeriesHeroConfig } from '@/lib/content';
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import { text } from '@/components/config/helpers';
+
+interface Props {
+  hero: SeriesHeroConfig;
+}
+
+const { hero } = Astro.props;
+---
+
+<section
+  class="series-hero"
+  style={`--series-hero-pos:${hero.backgroundPosition.value};`}
+>
+  <div class="series-hero__media" aria-hidden="true">
+    <div class="series-hero__image">
+      <ConfigImage
+        asset={hero.backgroundImage}
+        loading="eager"
+        sizes="100vw"
+        tone="dark"
+      />
+    </div>
+  </div>
+  <div class="series-hero__scrim" aria-hidden="true"></div>
+
+  <Container>
+    <div class="series-hero__content">
+      <p class="series-hero__eyebrow">{text(hero.eyebrow)}</p>
+      <h1 class="series-hero__title">{text(hero.title)}</h1>
+      <p class="series-hero__description">
+        {
+          hero.description.map((line) => (
+            <span>{text(line)}</span>
+          ))
+        }
+      </p>
+      <span class="series-hero__line" aria-hidden="true"></span>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .series-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(30rem, 62vh, 40rem);
+    overflow: hidden;
+    padding-block: calc(var(--header-height) + var(--space-10)) var(--space-12);
+    background: var(--color-bg);
+  }
+
+  .series-hero__media,
+  .series-hero__scrim {
+    position: absolute;
+    inset: 0;
+  }
+
+  .series-hero__media {
+    z-index: 0;
+  }
+
+  .series-hero__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .series-hero__media :global(img),
+  .series-hero__media :global(.placeholder) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--series-hero-pos, 70% 50%);
+  }
+
+  .series-hero__media :global(.placeholder) {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .series-hero__media :global(.config-image__preview) {
+    left: auto;
+    right: var(--container-pad);
+    top: auto;
+    bottom: var(--space-4);
+  }
+
+  .series-hero__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--hero-scrim-start) 0%,
+        var(--hero-scrim-mid) 48%,
+        var(--hero-scrim-end) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--hero-scrim-end) 0%,
+        transparent 40%,
+        var(--hero-scrim-bottom) 100%
+      );
+  }
+
+  .series-hero__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-4);
+    max-width: 46rem;
+    padding-block: var(--space-6) var(--space-10);
+  }
+
+  .series-hero__eyebrow {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.16em;
+    line-height: var(--leading-normal);
+    text-transform: uppercase;
+  }
+
+  .series-hero__title {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.02em;
+    line-height: var(--leading-tight);
+  }
+
+  .series-hero__description {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 34rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+  }
+
+  .series-hero__line {
+    display: block;
+    width: 4.5rem;
+    height: 3px;
+    margin-top: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+  }
+
+  @media (width < 48em) {
+    .series-hero {
+      align-items: flex-end;
+      min-height: clamp(28rem, 72vh, 36rem);
+    }
+
+    .series-hero__description {
+      font-size: var(--text-base);
+    }
+
+    .series-hero__media :global(.config-image__preview) {
+      top: calc(var(--header-height) + var(--space-3));
+      bottom: auto;
+    }
+  }
+</style>

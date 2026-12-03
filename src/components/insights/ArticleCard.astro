@@ -1,0 +1,112 @@
+---
+import ConfigImage from '@/components/config/ConfigImage.astro';
+import ConfigLink from '@/components/config/ConfigLink.astro';
+import { text } from '@/components/config/helpers';
+import type { InsightsArticle } from '@/lib/content';
+
+interface Props {
+  article: InsightsArticle;
+}
+
+const { article } = Astro.props;
+const linkLabel = article.link.label ? text(article.link.label) : '阅读详情';
+---
+
+<article class="article-card">
+  <div class="article-card__media">
+    <ConfigImage
+      asset={article.image}
+      sizes="(min-width: 64em) 22vw, (min-width: 48em) 45vw, 100vw"
+      tone="light"
+      compact
+      placeholderLabel="资讯图片待确认"
+    />
+  </div>
+
+  <div class="article-card__body">
+    <p class="article-card__category">{text(article.category)}</p>
+    <h3 class="article-card__title">{text(article.title)}</h3>
+    <p class="article-card__summary">
+      {article.summary.map((line) => <span>{text(line)}</span>)}
+    </p>
+
+    <div class="article-card__footer">
+      <time class="article-card__date">{text(article.date)}</time>
+      <ConfigLink link={article.link} tone="light">
+        <span>{linkLabel}</span>
+        <span aria-hidden="true">→</span>
+      </ConfigLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-light-border);
+    border-radius: var(--radius-md);
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-0.25rem);
+    border-color: var(--color-light-accent);
+  }
+
+  .article-card__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-light-border);
+  }
+
+  .article-card__body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .article-card__category {
+    justify-self: start;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-accent-strong);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-normal);
+  }
+
+  .article-card__title {
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+
+  .article-card__summary {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-light-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+  }
+
+  .article-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .article-card__date {
+    color: var(--color-light-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+</style>

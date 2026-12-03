@@ -1,0 +1,103 @@
+---
+import { text } from '@/components/config/helpers';
+import type { InsightsCategoriesConfig } from '@/lib/content';
+
+interface Props {
+  categories: InsightsCategoriesConfig;
+}
+
+const { categories } = Astro.props;
+---
+
+<div class="category-filter" role="group" aria-labelledby="insights-categories-title">
+  <h2 class="category-filter__title" id="insights-categories-title">
+    {text(categories.title)}
+  </h2>
+
+  <ul class="category-filter__list">
+    {
+      categories.items.map((item, index) => {
+        const active = index === 0;
+        return (
+          <li>
+            <button
+              type="button"
+              class:list={['category-filter__item', { 'is-active': active }]}
+              data-news-filter={item.key}
+              aria-pressed={active ? 'true' : 'false'}
+              aria-controls="insights-latest-list"
+            >
+              <span>{text(item.label)}</span>
+              <span class="category-filter__arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .category-filter {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    /* 与右侧精选卡顶端对齐；不要居中，否则分类项会浮在两栏中间。 */
+    align-self: start;
+  }
+
+  .category-filter__title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .category-filter__list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .category-filter__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: transparent;
+    color: var(--color-light-text);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .category-filter__item:hover {
+    background: var(--color-light-bg);
+  }
+
+  .category-filter__item.is-active {
+    border-left-color: var(--color-light-accent);
+    background: var(--color-series-cool-bg);
+    color: var(--color-light-accent-strong);
+    font-weight: var(--weight-semibold);
+  }
+
+  .category-filter__arrow {
+    color: var(--color-light-muted);
+    font-size: var(--text-base);
+    line-height: 1;
+  }
+
+  .category-filter__item.is-active .category-filter__arrow {
+    color: var(--color-light-accent);
+  }
+</style>

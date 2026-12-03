@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# image pipeline scratch output (image-variants.ts is the committed source of truth)
+scripts/image-mapping.json
+materials.json

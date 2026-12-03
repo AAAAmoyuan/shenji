@@ -1,0 +1,44 @@
+---
+import Container from '@/components/Container.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="法律条款"
+  description="法律条款待补充。"
+>
+  <Container>
+    <article class="legal-page">
+      <p class="legal-page__eyebrow">Legal</p>
+      <h1>法律条款</h1>
+      <p>本页条款待补充，不展示未经确认的法律文本。</p>
+      <Placeholder kind="document" keyName="legal.terms" label="条款待补充" />
+    </article>
+  </Container>
+</SiteLayout>
+
+<style>
+  .legal-page {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--container-narrow);
+    padding-block: var(--space-12);
+  }
+
+  .legal-page__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .legal-page h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .legal-page p {
+    color: var(--color-text-muted);
+  }
+</style>

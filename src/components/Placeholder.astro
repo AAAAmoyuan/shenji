@@ -1,0 +1,220 @@
+---
+import type { PlaceholderKind } from '@/lib/content';
+
+interface Props {
+  kind: PlaceholderKind;
+  keyName: string;
+  label?: string;
+  count?: number;
+  width?: number;
+  height?: number;
+  class?: string;
+  tone?: 'dark' | 'light';
+  compact?: boolean;
+  /** 只显示一行标签、不画边框与底色，用于卡片封面等需要克制的地方。 */
+  bare?: boolean;
+}
+
+const {
+  kind,
+  keyName,
+  label,
+  count = 3,
+  width = 96,
+  height = 32,
+  class: className,
+  tone = 'dark',
+  compact = false,
+  bare = false,
+} = Astro.props;
+
+const kindLabels: Record<PlaceholderKind, string> = {
+  image: '图片',
+  text: '文本',
+  number: '数字',
+  list: '列表',
+  document: '文档',
+  logo: 'LOGO',
+};
+
+const sizeStyle =
+  kind === 'logo' ? `--ph-width:${width}px;--ph-height:${height}px;` : undefined;
+---
+
+<div
+  class:list={[
+    'placeholder',
+    `placeholder--${kind}`,
+    `placeholder--${tone}`,
+    { 'placeholder--compact': compact },
+    { 'placeholder--bare': bare },
+    className,
+  ]}
+  data-placeholder-key={keyName}
+  data-placeholder-status="pending"
+  style={sizeStyle}
+  title={keyName}
+  role={kind === 'image' ? 'img' : 'group'}
+  aria-label={`占位：${keyName}（待补充）`}
+>
+  <span class="placeholder__kind">{kindLabels[kind]}</span>
+  <code class="placeholder__key">{keyName}</code>
+  <span class="placeholder__label">{label ?? '待补充'}</span>
+  {
+    kind === 'list' && (
+      <span class="placeholder__rows" aria-hidden="true">
+        {Array.from({ length: count }).map(() => (
+          <span class="placeholder__row" />
+        ))}
+      </span>
+    )
+  }
+  {kind === 'logo' && <span class="placeholder__size">{width} × {height}</span>}
+</div>
+
+<style>
+  .placeholder {
+    display: grid;
+    place-content: center;
+    gap: var(--space-2);
+    min-height: 4rem;
+    padding: var(--space-4);
+    border: 1px dashed var(--color-placeholder-border);
+    border-radius: var(--radius-md);
+    background: var(--color-placeholder-bg);
+    color: var(--color-placeholder-text);
+    text-align: center;
+  }
+
+  .placeholder--image {
+    min-height: 8rem;
+    aspect-ratio: 16 / 9;
+  }
+
+  .placeholder--light {
+    border-color: var(--color-series-cool-border);
+    background: var(--color-light-border);
+    color: var(--color-light-muted);
+  }
+
+  .placeholder--light .placeholder__kind {
+    color: var(--color-light-muted);
+  }
+
+  .placeholder--light .placeholder__key {
+    color: var(--color-light-text);
+  }
+
+  .placeholder--light .placeholder__label {
+    color: var(--color-light-accent);
+  }
+
+  .placeholder--compact {
+    min-height: 0;
+    padding: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .placeholder.placeholder--bare {
+    min-height: 0;
+    padding: var(--space-3);
+    gap: 0;
+    border: 0;
+    background: transparent;
+    color: rgb(255 255 255 / 45%);
+  }
+
+  .placeholder.placeholder--bare > .placeholder__kind,
+  .placeholder.placeholder--bare > .placeholder__key {
+    display: none;
+  }
+
+  .placeholder.placeholder--bare > .placeholder__label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: rgb(255 255 255 / 55%);
+  }
+
+  .placeholder--compact .placeholder__kind,
+  .placeholder--compact .placeholder__key {
+    display: none;
+  }
+
+  .placeholder--compact .placeholder__label {
+    font-size: var(--text-xs);
+  }
+
+  .placeholder--logo {
+    width: var(--ph-width);
+    height: var(--ph-height);
+    min-height: 0;
+    padding: var(--space-1);
+    gap: 0;
+  }
+
+  .placeholder--logo .placeholder__kind,
+  .placeholder--logo .placeholder__label {
+    display: none;
+  }
+
+  .placeholder--document {
+    border-style: solid;
+    border-radius: var(--radius-pill);
+  }
+
+  .placeholder__kind {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .placeholder__key {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+    color: var(--color-text);
+  }
+
+  .placeholder__label {
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+  }
+
+  .placeholder--number .placeholder__key {
+    font-size: var(--text-xl);
+  }
+
+  .placeholder--logo .placeholder__key {
+    font-size: var(--text-xs);
+  }
+
+  .placeholder__rows {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .placeholder__row {
+    display: block;
+    height: var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-border);
+  }
+
+  .placeholder__row:nth-child(2) {
+    width: 80%;
+    justify-self: center;
+  }
+
+  .placeholder__row:nth-child(3) {
+    width: 60%;
+    justify-self: center;
+  }
+
+  .placeholder__size {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+</style>
